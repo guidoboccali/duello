@@ -896,7 +896,7 @@ async function browse(){
   const marker=body.firstChild;
   try{
     if(!publicFiles){
-      const res=await fetch('https://api.github.com/repos/guidoboccali/duello/contents/tornei',{credentials:'omit'});
+      const res=await fetch('https://api.github.com/repos/guidoboccali/duello/contents/tornei?ref=gh-pages',{credentials:'omit'});
       if(res.status===404){marker.textContent='Nessun torneo pubblicato nella raccolta.';return;}
       if(!res.ok)throw Error();
       const items=await res.json();
