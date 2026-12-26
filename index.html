@@ -994,8 +994,19 @@ function access(){
     }catch{if(field.isConnected)report('Scegli il file di attivazione .txt o incolla il codice.')}
   };
 }
-async function activate(){
-  const name=$('#device-name').value.trim(),code=$('#code').value.trim().replace(/[\s-]/g,'').toUpperCase();
+function acceptInvite(code){
+  if(device){manage();return;}
+  const label=matchMedia('(pointer:coarse)').matches?'Telefono':'Computer';
+  show('invite','Attiva Duello',`<div class="stack">
+    <p class="public-info">${icon('key')}<strong>Invito personale per pubblicare tornei</strong></p>
+    <p>Attiva il browser in cui userai Duello. Chiunque usi questo profilo potrà pubblicare e ritirare tornei.</p>
+    <label class="field">Nome del dispositivo<input id="device-name" value="${label}" maxlength="50" autocomplete="off"></label>
+    <p class="hint">Il link funziona una volta sola. Evita la navigazione privata. Se sei nel browser di un’app, apri prima il link nel tuo browser abituale.</p></div>`,
+    btn('enable-here','Attiva su questo dispositivo','check','btn primary'));
+  foot.querySelector('button').onclick=()=>{if(!busy&&!locked)activate(code)};
+}
+async function activate(invite){
+  const name=$('#device-name').value.trim(),code=invite||$('#code').value.trim().replace(/[\s-]/g,'').toUpperCase();
   if(!name||!/^[A-Z0-9]{16,64}$/.test(code)){report('Inserisci il nome del dispositivo e il codice completo.');return}
   loading(true,'Attivazione…');
   try{
@@ -1003,7 +1014,7 @@ async function activate(){
     const key=b64(await crypto.subtle.exportKey('spki',pair.publicKey));
     await deviceStore({privateKey:pair.privateKey,key,pending:true});
     const result=await post('activate',{name,code,key});
-    $('#code').value='';
+    if($('#code'))$('#code').value='';
     device={id:result.id,privateKey:pair.privateKey};
     await deviceStore(device);
     loading(false);await manage(true);
@@ -1134,6 +1145,11 @@ async function online(){
 }
 function openLink(){
   const hash=location.hash;
+  const invite=/^#invito=([A-F0-9]{20,64})$/.exec(hash);
+  if(invite){
+    history.replaceState(null,'',location.pathname+location.search);
+    acceptInvite(invite[1]);return;
+  }
   if(hash==='#attiva'||hash==='#pubblici'||/^#torneo=[a-f0-9]{64}$/.test(hash)){
     history.replaceState(null,'',location.pathname+location.search);
     if(hash==='#attiva')access();else if(hash==='#pubblici')browse();else loadPublic({id:hash.slice(8)});
