@@ -10,7 +10,23 @@ Scegli una delle due alternative toccando la scheda o usando le frecce della tas
 2. Scegli **Esporta file** per scaricare un unico JSON che contiene anche le immagini. Puoi farlo in seguito aprendo il torneo in **Tornei**.
 3. Chi riceve il file può aprire **Importa**, scegliere il file e premere **Importa e gioca**. Il torneo viene aggiunto al browser. Le scelte di gioco restano separate dal file.
 
-I tornei personali restano nel browser, anche sul sito pubblico. Salvane una copia prima di cancellare i dati del sito o cambiare dispositivo. Per condividere un torneo con tutti i visitatori, chi amministra il sito può aggiungere il JSON esportato alla [cartella tornei sul ramo gh-pages](https://github.com/guidoboccali/duello/upload/gh-pages/tornei). Dopo l'aggiornamento di Pages sarà disponibile da **Tornei → Sfoglia i tornei pubblici**. Questo pulsante usa l'elenco pubblico dei file del repository e appare solo sulla pagina del progetto. In caso di indisponibilità si può sempre scaricare il file e importarlo direttamente.
+I tornei personali e le partite restano nel browser. Esporta i tornei prima di cancellare i dati del sito o cambiare dispositivo.
+
+## Raccolta pubblica
+
+Chiunque può [sfogliare la raccolta](https://guidoboccali.github.io/duello/#pubblici), giocare e scaricare i tornei. Le scelte di gioco sono private.
+
+Per pubblicare, [abilita il browser](https://guidoboccali.github.io/duello/#attiva) con un codice monouso. Puoi usare **Carica codice da file** o incollare il codice. Usa un profilo personale, fuori dalla navigazione privata.
+
+1. Crea un torneo, seleziona un singolo file con **Importa** oppure apri un torneo personale in **Tornei**.
+2. Scegli **Pubblica nella raccolta**. Controlla l’anteprima e verifica di poter condividere nomi e immagini con tutti.
+3. Conferma con **Pubblica**. Il torneo è subito disponibile. Con **Copia link del torneo** puoi inviare il collegamento diretto. Pubblicare lo stesso contenuto due volte restituisce lo stesso link.
+
+Per ritirare un torneo, vai in **Tornei → Raccolta pubblica**, aprilo e premi **Ritira**. Il link di Duello smette di funzionare. Restano le copie già scaricate e i file condivisi altrove, incluso il file di esempio di questo repository. Per sostituire un torneo, pubblica la versione aggiornata e ritira quella vecchia.
+
+### Altri dispositivi
+
+Da un browser abilitato scegli **Tornei → Dispositivi → Aggiungi dispositivo**. Entro 10 minuti apri **Tornei → Abilita pubblicazione** sull’altro dispositivo e inserisci il nuovo codice. Ogni browser abilitato può pubblicare, ritirare tornei, abilitare e revocare altri browser. Mantieni almeno un secondo browser attivo prima di cancellare i dati del sito. Per revocare un dispositivo usa **Tornei → Dispositivi** da un altro browser abilitato.
 
 ## Formato
 
@@ -27,4 +43,17 @@ Per una voce illustrata sostituisci il nome con un oggetto con i campi `name` e 
 
 ## Sviluppo
 
-Il file HTML include direttamente CSS, JavaScript, immagini e caratteri con relative licenze. Nessuna compilazione, chiave privata o libreria remota. GitHub Pages pubblica dalla radice del ramo `gh-pages`. Per aggiornare il sito, porta le modifiche di `main` anche su `gh-pages` conservando i tornei pubblicati. Per ospitarla a un indirizzo diverso, adatta `canBrowse()` e il percorso del catalogo in `browse()`.
+Il file HTML include direttamente CSS, JavaScript, immagini e caratteri con relative licenze. GitHub Pages pubblica dalla radice del ramo `gh-pages`. Per aggiornare il sito porta le modifiche di `main` anche su `gh-pages`. I tornei pubblicati dal sito sono indipendenti dai due rami.
+
+La [funzione Neon](backend/handler.js) usa PostgreSQL e la variabile d’ambiente `DATABASE_URL`. Lo [schema](backend/schema.sql) separa tornei, dispositivi, inviti e identificativi delle richieste firmate. La chiave privata di ciascun dispositivo è generata dal browser tramite Web Crypto e conservata in IndexedDB. Il servizio riceve la chiave pubblica. Gli inviti sono monouso e nel database è conservata solo la loro impronta SHA-256. La raccolta ha un limite applicativo di 1.000 tornei e 400 MiB compressi complessivi, entro le risorse disponibili sul servizio.
+
+Per ricostruire il pacchetto della funzione `tornei` con Node.js 24 esegui
+
+```sh
+cd backend
+npm ci
+node bundle.cjs
+zip -j pack.zip index.mjs
+```
+
+La funzione si distribuisce separatamente da GitHub Pages. Se cambi indirizzo, aggiorna l’origine consentita nel servizio, `canBrowse()`, i collegamenti e la direttiva `connect-src` nella pagina. Mantieni privati i codici di attivazione e le credenziali del database.

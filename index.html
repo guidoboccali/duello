@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#fffaf0">
 <meta name="description" content="Tornei a eliminazione diretta tra immagini o nomi. Gioca, inventa il tuo torneo e condividilo in un solo file.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'self' https://br-holy-thunder-bg7x7k7o-tornei.compute.c-9.eu-central-1.aws.neon.tech; base-uri 'none'; form-action 'none'">
 <title>Duello · Tornei a eliminazione diretta</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTIgNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgYXJpYS1oaWRkZW49InRydWUiPgo8ZGVmcz48ZyBpZD0iYmxhZGUiIHN0cm9rZT0iIzE4MTgyMCIgc3Ryb2tlLXdpZHRoPSIyLjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxwYXRoIGQ9Ik0zNyAzMyAxMSA1IDMgM2wxIDkgMjcgMjdaIiBmaWxsPSIjZmZmZGY4Ii8+CjxwYXRoIGQ9Ik03IDEwIDMyIDM1IiBzdHJva2U9IiNhMmM2ZTgiIHN0cm9rZS13aWR0aD0iMi42Ii8+CjxwYXRoIGQ9Im0zNSA0MCA3IDcgNi01LTgtOFoiIGZpbGw9ImN1cnJlbnRDb2xvciIvPgo8cGF0aCBkPSJtMjggNDAtMi0yIDEyLTEyIDMgMi0xIDUtNyA3WiIgZmlsbD0iI2ZmZDA0NCIvPgo8cGF0aCBkPSJtNDEgNDUgNS01IDQgNC01IDVaIiBmaWxsPSIjZmZiMDJlIi8+CjwvZz48L2RlZnM+Cjx1c2UgaHJlZj0iI2JsYWRlIiBjb2xvcj0iI2YzNmE1NiIvPgo8dXNlIGhyZWY9IiNibGFkZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTIgMCkgc2NhbGUoLTEgMSkiIGNvbG9yPSIjNDU5YmY4Ii8+Cjwvc3ZnPgo=">
 <style>
@@ -377,6 +377,27 @@ details p{font-size:14px}
  .long+.pair .visual:not(.wordart){height:clamp(90px,calc((100svh - 397px) / 2),180px)}
 }
 
+.cloud-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cloud-row .btn{flex:auto;background:#ffe377;padding-inline:12px}
+.cloud-row .access-link{min-height:44px;font-size:14px;gap:6px;flex:auto}
+.access-link .icon{width:17px}
+.publish-btn{width:100%;margin-top:13px;background:#ffea90;border-color:var(--ink)}
+.stack .publish-btn{margin-top:0}
+.device-row{display:flex;gap:10px;justify-content:space-between;align-items:center;min-height:47px;border-bottom:1px solid var(--rule);padding:5px 0}
+.device-row strong{min-width:0;overflow-wrap:anywhere}
+.device-row .badge{white-space:nowrap}
+.success,.public-info{display:flex;align-items:flex-start;gap:10px;border:1.75px solid var(--ink);font-weight:500;line-height:1.5;padding:13px;background:#ffefb0;border-radius:12px;color:var(--ink)}
+.success{background:#d0f4d0}
+.public-info p{color:inherit;font-size:15px}
+.pair-code{font-size:clamp(16px,4vw,24px);font-weight:bold;user-select:all;line-height:1.65;text-align:center;background:#ffefb0}
+#code{letter-spacing:.035em;text-transform:uppercase}
+#code::placeholder{text-transform:none;letter-spacing:normal}
+@media(max-width:520px){
+ .cloud-row{gap:4px}
+ .cloud-row .btn{width:100%}
+ .cloud-row .access-link{font-size:14px;min-height:39px}
+ .cloud-row+.small-label{margin-top:9px}
+}
 
 </style>
 </head>
@@ -678,6 +699,9 @@ const $ = s=>document.querySelector(s);
 const stage=$('#stage'), panel=$('#panel'), body=$('#body'), foot=$('#foot');
 const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const paths={
+  globe:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M3 12h18 M12 3c-5 5-5 13 0 18 5-5 5-13 0-18Z',
+  key:'M13 8a5 5 0 1 1 4 5L9 21H3v-6l8-8 M6 13l3 3 M16 7h1',
+  copy:'M8 8h13v13H8z M15 8V3H3v12h5',
   grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
   upload:'M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4 M12 16V3m-6 6 6-6 6 6',
   download:'M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3 M12 3v13m-5-5 5 5 5-5',
@@ -827,6 +851,7 @@ async function init(){
   }
   if(games.has(saved?.current))current=saved.current;
   if(!games.has(current))start(current,undefined,true);else render();
+  await online();
   locked=false;
 }
 
@@ -845,10 +870,11 @@ function show(type,title,content,actions='',back=null){
 function close(){
   if(busy)return;
   panel.close();body.replaceChildren();foot.replaceChildren();
-  dialogBack=null;dialogType='';draft=null;
+  dialogBack=null;dialogType='';draft=null;publication=null;incoming=null;
 }
 function leave(){
   if(busy)return;
+  if(dialogType==='publish'){publicationBack();return;}
   if(dialogType==='edit'&&draft.changed){confirmCancel();return;}
   if(dialogType==='discard'||dialogType==='paste'){edit(draft);return;}
   close();
@@ -885,51 +911,241 @@ function listCard(id){
     <span class="game-text"><span class="list-title">${esc(p.title)}</span><span class="meta">${meta}</span></span>${icon('chev')}</button>`;
 }
 
-// Only on the project site, let players import packs published in /tornei.
-// Load metadata first so a visitor doesn't have to download the whole collection.
+// Public catalogue and authorisation on the hosted site. Personal data stays in IndexedDB.
 function canBrowse(){
-  return location.hostname==='guidoboccali.github.io'&&location.pathname.startsWith('/duello/');
+  return location.origin==='https://guidoboccali.github.io'&&location.pathname.startsWith('/duello/');
 }
-let publicFiles;
-async function browse(){
-  show('browse','Tornei pubblici','<p>Caricamento della raccolta…</p>','',library);
+const cloud='https://br-holy-thunder-bg7x7k7o-tornei.compute.c-9.eu-central-1.aws.neon.tech/';
+let device=null,publicFiles=[],publication=null,activePublic=null,devices=[];
+const encode=new TextEncoder();
+const b64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes)));
+const hex=bytes=>[...new Uint8Array(bytes)].map(n=>n.toString(16).padStart(2,'0')).join('');
+function deviceStore(record){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open('duello-author-1',1);
+    req.onupgradeneeded=()=>req.result.createObjectStore('devices');
+    req.onerror=()=>reject(Error('Attiva il salvataggio dei dati del sito nel browser.'));
+    req.onsuccess=()=>{
+      const db=req.result;
+      try{
+        const tx=db.transaction('devices',record===undefined?'readonly':'readwrite');
+        const store=tx.objectStore('devices');
+        const op=record===undefined?store.get('current'):record===null?store.delete('current'):store.put(record,'current');
+        tx.oncomplete=()=>resolve(op.result);tx.onabort=()=>reject(Error('Il browser non ha salvato il dispositivo.'));
+      }catch{reject(Error('Impossibile salvare il dispositivo. Prova in una finestra normale.'))}
+      finally{db.close()}
+    };
+  });
+}
+async function cloudFetch(path,opt={}){
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),120000);
+  let r;
+  try{
+    r=await fetch(cloud+path,{credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal,...opt});
+    if(!r.ok){
+      let detail;
+      try{detail=(await r.json()).error}catch{}
+      if(r.status===401){device=null;await deviceStore(null).catch(()=>{})}
+      throw Error(detail||(r.status===413?'File troppo grande per la pubblicazione.':'Raccolta non disponibile. Riprova tra poco.'));
+    }
+    return path.startsWith('get/')?await r.blob():await r.json();
+  }catch(e){
+    if(e.name==='AbortError'||e instanceof TypeError)throw Error('Connessione interrotta. Controlla la raccolta prima di riprovare.');
+    throw e;
+  }finally{clearTimeout(timer)}
+}
+async function post(path,data={}){
+  const headers={'Content-Type':'application/json'},payload=JSON.stringify(data);
+  if(path!=='activate'){
+    if(!device)throw Error('Abilita prima questo browser da Tornei.');
+    const tm=String(Date.now()),nonce=crypto.randomUUID();
+    const hash=hex(await crypto.subtle.digest('SHA-256',encode.encode(payload)));
+    const signed=['duello-v1',path,device.id,tm,nonce,hash].join('\n');
+    const signature=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},device.privateKey,encode.encode(signed));
+    Object.assign(headers,{'X-Device':device.id,'X-Time':tm,'X-Nonce':nonce,'X-Signature':b64(signature)});
+  }
+  return cloudFetch(path,{method:'POST',headers,body:payload});
+}
+function access(){
+  if(!canBrowse())return;
+  if(device){manage();return;}
+  const label=matchMedia('(pointer:coarse)').matches?'Telefono':'Computer';
+  show('access','Abilita pubblicazione',`<div class="stack">
+    <p>Per pubblicare, attiva questo browser una volta. Per giocare non serve alcun codice.</p>
+    <label class="field">Nome del dispositivo<input id="device-name" value="${label}" maxlength="50" autocomplete="off"></label>
+    <label class="field">Codice monouso<input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="96" placeholder="Incolla il codice qui"></label>
+    <input type="file" id="code-file" hidden accept=".txt,text/plain">
+    ${btn('open-code','Carica codice da file','upload','link')}
+    <p class="hint">Per un altro dispositivo, apri <strong>Tornei → Dispositivi → Aggiungi dispositivo</strong> da un browser già abilitato.</p>
+    <p class="hint">Usa un dispositivo personale. Chiunque usi questo profilo del browser potrà pubblicare.</p></div>`,
+    btn('activate','Abilita questo browser','key','btn primary'),library);
+  const field=$('#code');
+  $('#code-file').onchange=async e=>{
+    const file=e.target.files[0];
+    if(!file)return;
+    e.target.value='';
+    field.value='';
+    try{
+      if(file.size>128)throw Error();
+      const code=(await file.text()).trim().replace(/[\s-]/g,'').toUpperCase();
+      if(!/^[A-Z0-9]{16,64}$/.test(code)||!field.isConnected)throw Error();
+      $('#alert')?.remove();
+      field.value=code;
+    }catch{if(field.isConnected)report('Scegli il file di attivazione .txt o incolla il codice.')}
+  };
+}
+async function activate(){
+  const name=$('#device-name').value.trim(),code=$('#code').value.trim().replace(/[\s-]/g,'').toUpperCase();
+  if(!name||!/^[A-Z0-9]{16,64}$/.test(code)){report('Inserisci il nome del dispositivo e il codice completo.');return}
+  loading(true,'Attivazione…');
+  try{
+    const pair=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify']);
+    const key=b64(await crypto.subtle.exportKey('spki',pair.publicKey));
+    await deviceStore({privateKey:pair.privateKey,key,pending:true});
+    const result=await post('activate',{name,code,key});
+    $('#code').value='';
+    device={id:result.id,privateKey:pair.privateKey};
+    await deviceStore(device);
+    loading(false);await manage(true);
+  }catch(e){loading(false);report(e.message)}
+}
+async function manage(fresh=false){
+  if(!device){access();return}
+  show('devices','Dispositivi','<p>Controllo dei dispositivi…</p>','',library);
   const marker=body.firstChild;
   try{
-    if(!publicFiles){
-      const res=await fetch('https://api.github.com/repos/guidoboccali/duello/contents/tornei?ref=gh-pages',{credentials:'omit'});
-      if(res.status===404){marker.textContent='Nessun torneo pubblicato nella raccolta.';return;}
-      if(!res.ok)throw Error();
-      const items=await res.json();
-      publicFiles=items.filter(f=>f.type==='file'&&/^[^/\\]+\.json$/i.test(f.name)&&f.size<=52428800);
-    }
+    const info=await post('status');
     if(!marker.isConnected)return;
-    const items=publicFiles.map((f,i)=>`<button class="game-item" data-act="public-file" data-i="${i}"><span class="game-text"><span class="list-title">${esc(f.name.slice(0,-5).replace(/[-_]/g,' '))}</span><span class="meta">${(f.size/1048576).toLocaleString('it-IT',{maximumFractionDigits:2})} MB</span></span>${icon('download')}</button>`).join('');
-    body.innerHTML=items?`<div class="stack"><p>Scegli un torneo per vederne l’anteprima e aggiungerlo ai tuoi.</p>${items}</div>`:'<p>Nessun torneo pubblicato nella raccolta.</p>';
-  }catch{marker.textContent='Raccolta temporaneamente non disponibile. Riprova più tardi o importa il file dal dispositivo.'}
+    devices=info.devices;
+    body.innerHTML=`<div class="stack">${fresh?'<p class="success">Browser abilitato. Puoi pubblicare da Crea, Importa o I miei tornei.</p>':''}
+      <p>Questi browser possono modificare la raccolta pubblica.</p>
+      ${devices.map((d,i)=>`<div class="device-row"><strong>${esc(d.name)}</strong>${d.id===info.id?'<span class="badge">In uso</span>':btn('revoke','Revoca',null,'link',`data-i="${i}"`)}</div>`).join('')}
+      <p class="hint">Abilita un secondo browser prima di cancellare i dati del sito. La chiave di questo browser è salvata qui e non viene esportata nei tornei.</p>
+      ${btn('pair','Aggiungi dispositivo','plus','btn')}</div>`;
+    foot.innerHTML=btn('library','Vai ai tornei','grid','btn primary');
+  }catch(e){if(marker.isConnected){marker.textContent=e.message;foot.innerHTML=device?btn('access','Riprova'):btn('access','Abilita pubblicazione')}}
 }
-async function loadPublic(i){
-  const item=publicFiles[i];
-  show('public-file','Aggiungi torneo','<div id="preview"></div>','',browse);
-  const marker=$('#preview');
-  incoming=null;marker.textContent='Caricamento…';
+async function pairDevice(){
+  loading(true,'Creo un codice monouso…');
   try{
-    const url=new URL('./tornei/'+encodeURIComponent(item.name),location.href);
-    const res=await fetch(url,{credentials:'omit'});
-    if(!res.ok)throw Error('Non riesco ad aprire il torneo. Riprova tra poco.');
-    const data=await Packs.read(await res.blob());
+    const {code}=await post('pair');loading(false);
+    show('pair','Aggiungi dispositivo',`<div class="stack"><p>Sul nuovo dispositivo apri Duello, vai in <strong>Tornei → Abilita pubblicazione</strong> e inserisci questo codice.</p>
+      <code class="pair-code" id="pair-code">${esc(code.match(/.{1,4}/g).join(' '))}</code>
+      <p class="hint">Vale 10 minuti e si può usare una sola volta. Tienilo privato. Un nuovo codice sostituisce il precedente.</p></div>`,
+      btn('copy-code','Copia codice','copy','btn primary'),()=>manage());
+  }catch(e){loading(false);report(e.message)}
+}
+let revokeID;
+function confirmRevoke(i){
+  const d=devices[i];revokeID=d.id;
+  show('revoke','Revocare l’accesso?',`<p><strong>${esc(d.name)}</strong> potrà ancora giocare. Per pubblicare dovrai abilitarlo di nuovo.</p>`,btn('back','Annulla')+btn('revoke-confirm','Revoca',null,'btn danger'),()=>manage());
+}
+async function revoke(){
+  loading(true,'Revoca…');
+  try{await post('revoke',{id:revokeID});loading(false);await manage()}
+  catch(e){loading(false);report(e.message)}
+}
+function cloudActions(){
+  if(!canBrowse())return '';
+  return `<div class="cloud-row">${btn('browse','Raccolta pubblica','globe','btn')}${btn('access',device?'Dispositivi':'Abilita pubblicazione',device?'check':'key','access-link')}</div>`;
+}
+function publishButton(source){
+  if(!canBrowse()||!device)return '';
+  return btn('publish','Pubblica nella raccolta','globe','btn publish-btn',`data-from="${source}"`);
+}
+function publicationBack(){
+  const from=publication.source;
+  if(from==='draft'){edit(draft);return}
+  if(from==='import'){importPanel();incoming=publication.pack;previewIncoming();return}
+  detail(detailID);
+}
+function confirmPublish(source){
+  const p=source==='draft'?readDraft():source==='import'?incoming:catalog.get(detailID);
+  publication={pack:Packs.validate(p),source};
+  show('publish','Pubblica torneo',`<div class="stack">${summary(publication.pack)}
+    <div class="public-info">${icon('globe')}<p><strong>Visibile a tutti.</strong> Chiunque potrà vedere e scaricare il titolo, i nomi e le immagini. Le scelte di gioco resteranno private.</p></div>
+    <p class="hint">Puoi ritirarlo dalla raccolta in seguito. Le copie già scaricate resteranno disponibili.</p></div>`,
+    btn('back','Indietro')+btn('confirm-publish','Pubblica','globe','btn primary'),publicationBack);
+}
+async function publish(){
+  loading(true,'Pubblicazione in corso…');
+  try{
+    const p=publication.pack;
+    const result=await post('publish',p);
+    loading(false);
+    activePublic={id:result.id,title:p.title};
+    show('published',result.existing?'Già nella raccolta':'Torneo pubblicato',`<div class="stack"><p class="success">${result.existing?'È già disponibile. Ho evitato di creare un doppione.':'Il torneo è ora disponibile a tutti.'}</p>${summary(p)}
+        ${btn('share-pack','Copia link del torneo','copy','btn')}
+        ${publication.source==='draft'?btn('return-draft','Torna alla bozza','pencil','link'):''}</div>`,
+        btn('browse','Vai alla raccolta','globe','btn primary'));
+  }catch(e){loading(false);report(e.message)}
+}
+async function copyText(value,el){
+  try{await navigator.clipboard.writeText(value);el.textContent='Copiato'}
+  catch{
+    const input=document.createElement('input');input.readOnly=true;input.value=value;body.append(input);input.focus();input.select();
+  }
+}
+async function browse(){
+  show('browse','Raccolta pubblica','<p>Caricamento dei tornei…</p>',btn('refresh','Aggiorna','reset','btn'),library);
+  const marker=body.firstChild;
+  try{
+    const data=await cloudFetch('list');
     if(!marker.isConnected)return;
-    incoming=data;
-    marker.innerHTML=summary(data);
+    publicFiles=data.items.filter(e=>/^[0-9a-f]{64}$/.test(e.id));
+    const list=publicFiles.map((f,i)=>`<button class="game-item" data-act="public-file" data-i="${i}">${thumbnail({name:f.title},i)}<span class="game-text"><span class="list-title">${esc(f.title)}</span><span class="meta">${f.entries} partecipanti · ${f.bytes<10486?'meno di 0,01':(f.bytes/1048576).toLocaleString('it-IT',{maximumFractionDigits:2})} MB</span></span>${icon('chev')}</button>`).join('');
+    body.innerHTML=`<div class="stack"><p>${list?'Scegli un torneo per vedere l’anteprima e giocare.':'La raccolta è vuota.'}</p>${list}</div>`;
+  }catch{if(marker.isConnected)marker.textContent='La raccolta non è raggiungibile. Riprova tra poco. I tornei già salvati sono disponibili in Tornei.'}
+}
+async function loadPublic(item){
+  if(!item||!/^[a-f0-9]{64}$/.test(item.id))return;
+  show('public-file','Torneo pubblico','<div id="preview">Caricamento…</div>','',browse);
+  const marker=$('#preview');
+  incoming=null;activePublic=item;
+  try{
+    const blob=await cloudFetch('get/'+item.id);
+    const data=await Packs.read(blob);
+    if(!marker.isConnected)return;
+    incoming=data;activePublic={id:item.id,title:data.title};
+    marker.innerHTML=summary(data)+`<div class="tools section">${btn('share-pack','Copia link','copy','')}${btn('download-public','Scarica','download','')}${device?btn('withdraw','Ritira','trash',''):''}</div>`;
     foot.innerHTML=btn('do-import','Importa e gioca','play','btn primary');
   }catch(e){marker.textContent=e.message}
 }
+function withdraw(){
+  show('withdraw','Ritira dalla raccolta',`<p>Vuoi ritirare <strong>${esc(activePublic.title)}</strong>? Il link pubblico smetterà di funzionare. Le copie personali e le partite già salvate resteranno sui dispositivi.</p>`,
+    btn('back','Annulla')+btn('withdraw-confirm','Ritira','trash','btn danger'),()=>loadPublic(activePublic));
+}
+async function confirmWithdraw(){
+  loading(true,'Ritiro in corso…');
+  try{await post('unpublish',{id:activePublic.id});loading(false);await browse()}
+  catch(e){loading(false);report(e.message)}
+}
+function previewIncoming(){
+  const duplicate=[...personal].some(id=>catalog.get(id).title===incoming.title);
+  $('#preview').innerHTML=`<div class="file-preview">${summary(incoming)}${duplicate?'<p class="spaced">Hai già un torneo con questo titolo. Verrà aggiunta una copia separata.</p>':''}</div>${publishButton('import')}`;
+  foot.innerHTML=btn('do-import','Importa e gioca','play','btn primary');
+}
+async function online(){
+  if(!canBrowse())return;
+  const saved=await deviceStore().catch(()=>null);
+  if(saved?.id&&saved.privateKey)device=saved;
+  openLink();
+  window.addEventListener('hashchange',()=>{if(!busy&&!draft)openLink()});
+}
+function openLink(){
+  const hash=location.hash;
+  if(hash==='#attiva'||hash==='#pubblici'||/^#torneo=[a-f0-9]{64}$/.test(hash)){
+    history.replaceState(null,'',location.pathname+location.search);
+    if(hash==='#attiva')access();else if(hash==='#pubblici')browse();else loadPublic({id:hash.slice(8)});
+  }
+}
+
 
 function library(){
   const mine=[...personal].reverse();
   const section=(items,label)=>items.length?`<div class="small-label">${label}</div><div class="stack">${items.map(listCard).join('')}</div>`:'';
-  show('library','Tornei',section(mine,'I miei tornei')+section(Object.keys(builtins),'Pronti da giocare')+
-   (canBrowse()?btn('browse','Sfoglia i tornei pubblici','grid','btn spaced'):'')+
-   `<p class="hint section">I tuoi tornei e le partite restano in questo browser. Esporta un torneo per condividerlo o conservarne una copia.</p>`,
+  show('library','Tornei',cloudActions()+section(mine,'I miei tornei')+section(Object.keys(builtins),'Pronti da giocare')+
+   `<p class="hint section">Tornei personali e partite restano in questo browser. Esporta un file per conservarne una copia.</p>`,
    btn('import','Importa','upload')+btn('create','Crea torneo','plus','btn primary'));
 }
 function summary(p){
@@ -961,7 +1177,7 @@ function detail(id,restart=false){
     else if(n<=4)description+='<p class="spaced">Scegli una delle due proposte a ogni sfida. Chi vince passa al turno successivo.</p>';
     buttons=btn('begin',restart?'Ricomincia':'Gioca','play','btn primary');
   }
-  show('details',restart?'Nuova partita':'Dettagli torneo',description+tools,buttons,restart?null:library);
+  show('details',restart?'Nuova partita':'Dettagli torneo',description+tools+(personal.has(id)?publishButton("personal"):""),buttons,restart?null:library);
 }
 function download(p,filename){
   const json=JSON.stringify({title:p.title,entries:p.entries});
@@ -1035,9 +1251,7 @@ async function loadFile(file){
   loading(true,'Verifica del torneo…');
   try{
     incoming=await Packs.read(file);
-    const duplicate=[...personal].some(id=>catalog.get(id).title===incoming.title);
-    $('#preview').innerHTML=`<div class="file-preview">${summary(incoming)}${duplicate?'<p class="spaced">Hai già un torneo con questo titolo. Verrà aggiunta una copia separata.</p>':''}</div>`;
-    foot.innerHTML=btn('do-import','Importa e gioca','play','btn primary');
+    previewIncoming();
   }catch(e){report(e.message)}
   finally{loading(false);$('#file').value=''}
 }
@@ -1054,6 +1268,7 @@ function edit(data){
     <input id="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden multiple>
     <div id="rows"></div>
     ${btn('add','Aggiungi partecipante','plus','btn subtle')}
+    ${publishButton('draft')}
     <p class="hint">Tocca il riquadro a sinistra di ogni nome per aggiungere o sostituire una foto.</p>
     ${draft.id&&games.get(draft.id)?.picks.length?'<p class="hint">Se cambi i partecipanti, la partita ricomincia da zero.</p>':''}</div>`,
     btn('save-file','Esporta file','download')+btn('save','Salva e gioca','play','btn primary'));
@@ -1168,8 +1383,23 @@ document.addEventListener('click',async e=>{
       case 'export':download(catalog.get(detailID));break;
       case 'export-tmp':download(pack());break;
       case 'import':importPanel();break;
+      case 'refresh':
       case 'browse':await browse();break;
-      case 'public-file':await loadPublic(+i);break;
+      case 'access':access();break;
+      case 'open-code':$('#code-file').click();break;
+      case 'activate':await activate();break;
+      case 'pair':await pairDevice();break;
+      case 'copy-code':await copyText($('#pair-code').textContent.replaceAll(' ',''),el);break;
+      case 'revoke':confirmRevoke(+i);break;
+      case 'revoke-confirm':await revoke();break;
+      case 'publish':confirmPublish(el.dataset.from);break;
+      case 'confirm-publish':await publish();break;
+      case 'return-draft':edit(draft);break;
+      case 'public-file':await loadPublic(publicFiles[+i]);break;
+      case 'share-pack':await copyText(location.origin+'/duello/#torneo='+activePublic.id,el);break;
+      case 'download-public':download(incoming);break;
+      case 'withdraw':withdraw();break;
+      case 'withdraw-confirm':await confirmWithdraw();break;
       case 'open-file':$('#file').click();break;
       case 'do-import':if(incoming){await commit(incoming);incoming=null}break;
       case 'create':edit();break;
