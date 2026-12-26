@@ -4,6 +4,21 @@ Gioca su [GitHub Pages](https://guidoboccali.github.io/duello/) oppure apri `ind
 
 Scegli una delle due alternative toccando la scheda o usando le frecce della tastiera. Con **Annulla** puoi tornare anche alla finale. Da **Tabellone** puoi rivedere le scelte. In **Tornei** puoi riprendere le altre partite in corso e impostare il numero di partecipanti di una nuova partita.
 
+## Classifica e spareggi
+
+Dopo la finale trovi tutti i partecipanti in gara. Chi vince è primo, chi perde in finale è secondo. Chi esce nello stesso turno condivide la posizione, anche quando il tabellone prevede passaggi diretti.
+
+Con **Spareggi** puoi ordinare chi è a pari merito. Scegli chi preferisci in ciascun confronto. La classifica si aggiorna quando completi il gruppo. Puoi interromperti e riprendere dallo stesso punto. Se annulli la finale o ricominci la partita, gli spareggi di quel risultato vengono azzerati.
+
+## Tier list
+
+Apri la [tier list del torneo corrente](https://guidoboccali.github.io/duello/#tier) dal menu in alto o scegli **Tornei** e apri un altro torneo. Puoi anche iniziare prima di giocare.
+
+- Tocca una scheda e scegli la fascia dalla barra in basso. Duello ti propone la scheda successiva. Puoi anche trascinare le schede con il mouse.
+- Dopo la finale, in assenza di modifiche personali, le fasce si compilano in base al turno raggiunto. Il vincitore va in S, il finalista in A e i semifinalisti in B. Chi è rimasto fuori dal sorteggio resta tra le schede da assegnare.
+- Da **Fasce** puoi cambiare i nomi, svuotare la lista o usare l’ultima classifica. Le modifiche personali si conservano anche quando rigiochi. Se cambi i partecipanti, la lista riparte da zero.
+- **Salva PNG** scarica un’immagine della tier list o della classifica. Entrambe restano nel browser e non vengono incluse nel file del torneo o nella raccolta pubblica.
+
 ## Condividere un torneo
 
 1. Apri **Crea torneo**, inserisci un titolo e seleziona più foto insieme oppure incolla un nome per riga.
@@ -16,7 +31,7 @@ I tornei personali e le partite restano nel browser. Esporta i tornei prima di c
 
 Chiunque può [sfogliare la raccolta](https://guidoboccali.github.io/duello/#pubblici), giocare e scaricare i tornei. Le scelte di gioco sono private.
 
-Per pubblicare, [abilita il browser](https://guidoboccali.github.io/duello/#attiva) con un codice monouso. Puoi usare **Carica codice da file** o incollare il codice. Usa un profilo personale, fuori dalla navigazione privata.
+Per pubblicare, apri il tuo invito personale e premi **Attiva su questo dispositivo**. Se hai ricevuto un codice puoi anche [abilitare il browser](https://guidoboccali.github.io/duello/#attiva) con **Carica codice da file** o incollare il codice. Usa un profilo personale, fuori dalla navigazione privata.
 
 1. Crea un torneo, seleziona un singolo file con **Importa** oppure apri un torneo personale in **Tornei**.
 2. Scegli **Pubblica nella raccolta**. Controlla l’anteprima e verifica di poter condividere nomi e immagini con tutti.

@@ -399,6 +399,192 @@ details p{font-size:14px}
  .cloud-row+.small-label{margin-top:9px}
 }
 
+/* Final results */
+#stage:has(.victory){padding-top:clamp(22px,4svh,48px)}
+.victory .question{margin-bottom:clamp(8px,2svh,24px)}
+.finish-grid{display:grid;width:100%;grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4.7vw,72px);max-width:1060px;align-items:start}
+.champ{min-width:0;align-items:center;display:flex;flex-direction:column}
+.champ .status{font-size:21px}
+.champ .status svg{fill:var(--gold)}
+.champ .winner{margin:14px 0 0;max-width:100%}
+.champ .wordart{min-height:180px;height:auto;flex:1}
+.champ .wordart .bigtext{padding:42px 10%;font-size:clamp(24px,3vw,40px)}
+.champ .wordy .wordart .bigtext{font-size:24px}
+.champ .label{min-height:62px;padding:12px}
+.champ .name{font-size:clamp(22px,2.4vw,31px)}
+.champ .winning-actions{width:100%;max-width:490px;gap:12px}
+.champ .winning-actions .btn{flex:1}
+.champ .controls{margin-top:12px}
+.ranking{background:var(--white);text-align:left;border:var(--rim);border-radius:18px;box-shadow:4px 5px 0 var(--ink);overflow:hidden;min-width:0}
+.rank-top,.rank-info,.place,.tier-header,.selected-tile,.tier-settings,.tier-warn{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.rank-top{padding:12px 19px;background:#ffe475;border-bottom:2px solid var(--ink)}
+.rank-top h2{font-size:27px;letter-spacing:-.03em}
+.rank-save{min-height:40px;font-size:14px}
+.rank-info{padding:14px 19px;border-bottom:1px solid var(--rule);background:var(--paper)}
+.rank-info p{color:#49464b;font-size:14px;line-height:1.35}
+.rank-info button{font-size:14px;padding:0 10px;flex-shrink:0;min-height:40px}
+.places{list-style:none;padding:0 18px;margin:0;max-height:clamp(300px,49svh,500px);overflow:auto;scrollbar-width:thin}
+.places:focus-visible{outline:2px solid #335bd5;outline-offset:-3px}
+.place{justify-content:flex-start;padding:9px 0;min-height:63px}
+.place+.place{border-top:1px solid var(--rule)}
+.place .thumb,.place .monogram{width:48px;height:48px;border:1.5px solid var(--ink)}
+.place .game-text{display:grid;gap:3px}
+.place small{color:var(--muted);font-size:13px}
+.rank-num{background:var(--medal);font:800 19px var(--display);display:grid;place-items:center;border-radius:10px;width:51px;height:40px;flex-shrink:0}
+.place:first-child .rank-num{border:2px solid;transform:rotate(-5deg)}
+#panel[data-mode=playoff]{width:min(810px,94vw)}
+.assignment{text-align:center}
+.assignment .status{margin-top:0;font-size:15px}
+.assignment h3{margin-top:6px;font-size:26px}
+.assignment .pair{margin-top:18px;gap:26px}
+.assignment .visual{height:min(32svh,245px)}
+.assignment .vs{width:80px}
+.assignment .visual.wordart{min-height:170px;height:auto}
+.assignment .bigtext{font-size:clamp(19px,2.7vw,30px)}
+.assignment .wordy .bigtext{font-size:19px}
+.assignment .key{display:none}
+.assignment .label{padding:12px 10px;min-height:58px}
+.assignment .name{font-size:21px}
+.assignment .hint{margin-top:21px}
+/* Tier editor */
+.tier-detail{width:100%;margin-top:16px;background:#d9ecfc}
+#panel[data-mode=tiers]{width:min(990px,95vw);max-height:min(95dvh,1080px)}
+[data-mode=tiers] .modal-top{padding-block:12px}
+[data-mode=tiers] .modal-body{padding-top:16px}
+[data-mode=tiers] .modal-foot{justify-content:center;padding-block:12px 16px}
+[data-mode=tiers] .modal-foot .btn{max-width:230px}
+.tier-header{margin-bottom:5px}
+.tier-header h3{min-width:0}
+.tier-header .badge{white-space:nowrap;flex-shrink:0}
+.tier-grid{border:2.5px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:2px 3px 0 var(--ink);margin-top:15px;background:var(--white)}
+.tier-row{display:flex;align-items:stretch;min-height:57px}
+.tier-row+.tier-row{border-top:2px solid}
+.tier-grid .tier-row:nth-child(even){background:#fbf8ef}
+.tier-label,.tier-target{font:900 24px/1 var(--display);flex-shrink:0;min-height:46px;background:var(--tint);overflow-wrap:anywhere}
+.tier-label{width:110px;border-right:2px solid;padding:7px}
+.tier-items{display:flex;align-items:flex-start;align-content:flex-start;gap:6px;flex-wrap:wrap;min-width:0;padding:7px;flex:1}
+.pool-wrap{background:#eee9dc;border:1.7px dashed #807968;margin-top:12px;border-radius:12px;padding:8px 6px 5px}
+.pool-wrap .small-label{margin:0 6px 4px;font-size:11px}
+.pool-wrap .tier-items{overflow:auto;max-height:clamp(115px,23svh,235px);min-height:45px;padding:5px}
+.tile{display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:grab;width:fit-content;max-width:min(135px,100%);min-width:70px;min-height:42px;background:var(--tile);border-radius:8px;border:1.7px solid var(--ink);font:800 15px/1.12 var(--display);overflow:hidden;overflow-wrap:anywhere;gap:0;user-select:none;transition:none}
+.tile span{display:block;max-width:100%;padding:5px 8px}
+.tile.with-art{width:85px;min-width:0;background:var(--white);font:700 12px/1.15 var(--normal)}
+.tile.with-art span{padding:4px 3px}
+.tile img{width:100%;height:62px;object-fit:cover;border-bottom:1.5px solid var(--ink)}
+.tile[aria-pressed=true]{box-shadow:0 0 0 2px var(--gold),0 0 0 4px var(--ink)}
+.target-row{box-shadow:inset 0 0 0 3px #567bd4;background:#e8f4ff!important}
+.choose-tier{width:100%}
+.selected-tile{justify-content:flex-start;width:100%;gap:10px;min-height:44px;margin-bottom:9px}
+.selected-tile .thumb{width:50px;height:48px}
+.selected-tile strong{font:800 18px/1.1 var(--display);flex:1;overflow-wrap:anywhere;min-width:0}
+.selected-tile .square{width:36px;height:36px;min-height:36px;padding:0}
+.tier-targets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.tier-target{border:2px solid var(--ink);border-radius:10px;box-shadow:1px 2px var(--ink);padding:4px}
+.tier-label.text-label,.tier-target.text-label{font:800 16px/1.1 var(--display)}
+.tier-names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}
+.tier-names label{display:flex;gap:6px;align-items:center}
+.tier-names b{font:800 18px var(--display);padding:8px;width:35px;flex-shrink:0;text-align:center;background:var(--tint);border-radius:6px}
+.tier-settings{padding-top:8px;justify-content:flex-start;gap:24px}
+.tier-warn{padding:10px 12px;border-radius:9px;background:#ffefb0;border:1px solid}
+.tier-warn p{font-size:14px;color:var(--ink)}
+@media(hover:hover) and (pointer:fine){
+ .tile:hover{box-shadow:0 0 0 2px #191820}
+ .tier-label:hover,.tier-target:hover{filter:brightness(.93)}
+}
+@media(min-width:701px) and (max-width:860px){
+ .top-actions{gap:7px}
+ .top-actions button{padding-inline:7px}
+ .brand{font-size:29px}
+ .place,.rank-info{gap:8px}
+ .rank-top,.rank-info{padding-inline:12px}
+ .rank-info p{font-size:13px}
+ .rank-info .icon{display:none}
+ .champ .winning-actions button{padding-inline:10px}
+}
+@media(max-width:700px){
+ .top-actions{gap:7px}
+ .top-actions button{padding-inline:7px}
+ .brand{font-size:22px}
+ #stage:has(.victory){padding-top:20px}
+ .finish-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+ .champ .winner .visual:not(.wordart){height:clamp(126px,22svh,205px)}
+ .champ .winner .visual.wordart{min-height:105px}
+ .champ .winner .wordart .bigtext{padding-block:25px}
+ .champ .status{font-size:17px}
+ .champ .winner{margin-top:9px}
+ .champ .label{min-height:43px;padding:9px}
+ .champ .winning-actions{margin-top:17px}
+ .champ .controls{margin-top:5px}
+ .victory h1{font-size:24px}
+ .victory .question{margin-bottom:2px}
+ .ranking{box-shadow:3px 4px var(--ink);border-width:2px}
+ .rank-top{padding:6px 13px}
+ .rank-top h2{font-size:22px}
+ .rank-info{padding:10px 11px 12px;gap:8px}
+ .rank-info p{font-size:13px}
+ .rank-info button{gap:4px;padding-inline:8px}
+ .rank-save{gap:5px;font-size:13px}
+ .places{max-height:none;padding:0 12px}
+ .place{min-height:54px;padding:7px 0;gap:10px}
+ .place .thumb,.place .monogram{width:44px;height:44px}
+ .place .list-title{font-size:17px}
+ .place small{font-size:12px}
+ .rank-num{width:43px;font-size:17px;height:36px}
+ .assignment .pair{gap:14px;margin-top:13px}
+ .assignment .visual{height:clamp(95px,calc((100svh - 475px) / 2),190px)}
+ .assignment .visual.wordart{min-height:clamp(96px,calc((100svh - 420px) / 2),166px)}
+ .assignment .vs{width:54px}
+ .assignment .label{min-height:39px;padding:7px 10px}
+ .assignment .name{font-size:18px}
+ .assignment h3{font-size:22px}
+ .assignment .hint{margin-top:13px;font-size:13px}
+ [data-mode=tiers] .modal-body{padding:12px 12px 16px}
+ [data-mode=tiers] .modal-foot{gap:8px;padding:9px 10px 14px}
+ [data-mode=tiers] .modal-foot>.btn{gap:5px;padding:0 7px;font-size:13px;min-height:43px}
+ [data-mode=tiers] .modal-foot>.btn .icon{width:16px}
+ .tier-label{width:55px;font-size:20px;padding:3px}
+ .tier-row{min-height:50px}
+ .tier-items{gap:5px;padding:5px}
+ .tile{min-width:52px;font-size:14px;max-width:min(142px,100%)}
+ .tile span{padding-inline:6px}
+ .tile.with-art{width:calc((100% - 10px)/3);max-width:85px;font-size:11.5px}
+ .tile img{height:53px}
+ #pool .tile.with-art{width:calc((100% - 15px)/4);max-width:88px}
+ #pool .tile.with-art img{height:48px}
+ #pool{max-height:clamp(125px,25svh,204px)}
+ .tier-grid:has(.text-label) .tier-label{width:clamp(68px,21vw,95px)}
+ .tier-names{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .tier-names input{padding:9px 5px}
+ .tier-names b{font-size:15px;width:27px;padding:8px 3px}
+ .tier-targets{gap:4px}
+ .tier-targets:has(.text-label){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tier-label.text-label,.tier-target.text-label{font-size:13px}
+ .tier-header h3,.selected-tile strong{font-size:17px}
+ .tier-target{font-size:20px;border-radius:7px}
+ .tier-warn .btn{padding-inline:6px;font-size:13px}
+}
+@media(max-width:540px){
+ nav{padding-inline:12px}
+ .top-actions{gap:7px}
+ .top-actions .btn.primary{padding-inline:8px}
+}
+@media(max-width:385px){
+ .brand span{display:none}
+ .brand svg{width:36px;height:37px}
+ .top-actions{gap:clamp(5px,2.5vw,12px)}
+ .rank-info .icon{display:none}
+ [data-mode=tiers] .modal-foot>.btn{font-size:12.5px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .assignment .visual{height:110px}
+ .assignment .visual.wordart{min-height:100px}
+ .selected-tile{margin-bottom:3px}
+ .selected-tile .thumb{display:none}
+ .selected-tile strong{font-size:15px}
+ .tier-targets:has(.text-label){grid-template-columns:repeat(6,minmax(0,1fr))}
+ .tier-target{min-height:37px}
+}
+
 </style>
 </head>
 <body>
@@ -419,6 +605,7 @@ details p{font-size:14px}
 <span>DUELLO</span></button>
 <div class="top-actions">
 <button class="nav-link" data-act="library"><i data-icon="grid"></i>Tornei</button>
+<button class="nav-link" data-act="tier"><i data-icon="tiers"></i>Tier list</button>
 <button class="btn" data-act="import"><i data-icon="upload"></i>Importa</button>
 <button class="btn primary" data-act="create" aria-label="Crea torneo"><i data-icon="plus"></i><span>Crea<span class="wide"> torneo</span></span></button>
 </div></nav></header>
@@ -524,6 +711,64 @@ details p{font-size:14px}
   }
 
   globalThis.Bracket = Object.freeze({ create, view, choose, undo });
+})();
+
+// Only entrants eliminated in the same round play one another for placement.
+(() => {
+  'use strict';
+
+  function view(game, picks = []) {
+    const { winner, history } = globalThis.Bracket.view(game);
+    if (winner === null) throw new RangeError('Completa prima il torneo.');
+    if (!Array.isArray(picks)) throw new TypeError('Spareggi non validi.');
+
+    const groups = new Map();
+    for (const duel of history) {
+      const { roundSize, left, right } = duel;
+      if (!groups.has(roundSize)) groups.set(roundSize, []);
+      groups.get(roundSize).push(duel.winner === left ? right : left);
+    }
+
+    let played = 0, next = null;
+    // Rebuild each merge from saved decisions. Pause at the first unanswered
+    // comparison and expose no partial ordering until the group is complete.
+    function sort(ids, rank) {
+      if (ids.length < 2) return ids;
+      const mid = Math.floor(ids.length / 2);
+      const a = sort(ids.slice(0, mid), rank);
+      if (!a) return null;
+      const b = sort(ids.slice(mid), rank);
+      if (!b) return null;
+      const sorted = [];
+      let i = 0, j = 0;
+      while (i < a.length && j < b.length) {
+        if (played === picks.length) {
+          next = { left: a[i], right: b[j], rank };
+          return null;
+        }
+        const side = picks[played++];
+        if (side !== 0 && side !== 1) throw new RangeError('Scelta di spareggio non valida.');
+        sorted.push(side === 0 ? a[i++] : b[j++]);
+      }
+      return sorted.concat(a.slice(i), b.slice(j));
+    }
+
+    const rows = [{ rank: 1, ids: [winner], roundSize: 0 }];
+    let rank = 2;
+    for (const [roundSize, ids] of [...groups].reverse()) {
+      const ordered = next ? null : sort(ids, rank);
+      if (ordered) {
+        ordered.forEach((id, i) => rows.push({ rank: rank + i, ids: [id], roundSize }));
+      } else {
+        rows.push({ rank, ids, roundSize });
+      }
+      rank += ids.length;
+    }
+    if (played !== picks.length) throw new RangeError('Troppi spareggi salvati.');
+    return { rows, next, played };
+  }
+
+  globalThis.Standings = Object.freeze({ view });
 })();
 
 (() => {
@@ -699,6 +944,7 @@ const $ = s=>document.querySelector(s);
 const stage=$('#stage'), panel=$('#panel'), body=$('#body'), foot=$('#foot');
 const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const paths={
+  tiers:'M3 3h18v5H3z M3 10h14v4H3z M3 16h10v5H3z M8 3v5 M8 10v4 M8 16v5',
   globe:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M3 12h18 M12 3c-5 5-5 13 0 18 5-5 5-13 0-18Z',
   key:'M13 8a5 5 0 1 1 4 5L9 21H3v-6l8-8 M6 13l3 3 M16 7h1',
   copy:'M8 8h13v13H8z M15 8V3H3v12h5',
@@ -784,11 +1030,7 @@ function render(){
   const v=flow(),p=pack(),title=esc(p.title);
   document.title=p.title+' · Duello';
   if(v.winner!==null){
-    stage.innerHTML=`<div class="victory"><div class="status">${icon('cup')} Il tuo vincitore</div><h1>${title}</h1>
-      ${card(v.winner,-1)}
-      <div class="winning-actions">${btn('again','Rigioca','reset','btn primary')}${btn('library','Altri tornei','grid')}</div>
-      <div class="controls">${btn('undo','Annulla finale','undo','')}<span class="divider"></span>${btn('bracket','Tabellone','tree','')}</div></div>`;
-    $('#ann').textContent='Ha vinto '+p.entries[v.winner].name;
+    resultScreen(v);
     return;
   }
   const bothText=!p.entries[v.left].image&&!p.entries[v.right].image;
@@ -828,7 +1070,14 @@ function undo(){
   games.set(current,Bracket.undo(games.get(current)));persist();render();stage.focus({preventScroll:true});
 }
 document.addEventListener('keydown',e=>{
-  if(panel.open||locked||e.altKey||e.repeat)return;
+  if(locked||e.altKey||e.repeat)return;
+  if(panel.open){
+    if(dialogType==='playoff'){
+      const side=['ArrowLeft','ArrowUp','1'].includes(e.key)?0:['ArrowRight','ArrowDown','2'].includes(e.key)?1:-1;
+      if(side>=0){e.preventDefault();placeVote(side)}
+    }
+    return;
+  }
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();return;}
   if(e.ctrlKey||e.metaKey||e.shiftKey)return;
   const side=['ArrowLeft','ArrowUp','1'].includes(e.key)?0:['ArrowRight','ArrowDown','2'].includes(e.key)?1:-1;
@@ -858,6 +1107,7 @@ async function init(){
 
 // Tutti i pannelli usano un dialogo nativo per gestire tastiera e focus.
 function show(type,title,content,actions='',back=null){
+  panel.dataset.mode=type;
   dialogType=type;dialogBack=back;
   $('#toast').hidden=true;
   $('#modal-title').textContent=title;
@@ -1145,6 +1395,10 @@ async function online(){
 }
 function openLink(){
   const hash=location.hash;
+  if(hash==='#tier'){
+    history.replaceState(null,'',location.pathname+location.search);
+    openTier();return;
+  }
   const invite=/^#invito=([A-F0-9]{20,64})$/.exec(hash);
   if(invite){
     history.replaceState(null,'',location.pathname+location.search);
@@ -1193,7 +1447,7 @@ function detail(id,restart=false){
     else if(n<=4)description+='<p class="spaced">Scegli una delle due proposte a ogni sfida. Chi vince passa al turno successivo.</p>';
     buttons=btn('begin',restart?'Ricomincia':'Gioca','play','btn primary');
   }
-  show('details',restart?'Nuova partita':'Dettagli torneo',description+tools+(personal.has(id)?publishButton("personal"):""),buttons,restart?null:library);
+  show('details',restart?'Nuova partita':'Dettagli torneo',description+btn('tier-details','Tier list','tiers','btn tier-detail')+tools+(personal.has(id)?publishButton("personal"):""),buttons,restart?null:library);
 }
 function download(p,filename){
   const json=JSON.stringify({title:p.title,entries:p.entries});
@@ -1213,7 +1467,7 @@ async function remove(){
   loading(true,'Eliminazione…');
   try{
     if(!temp.has(detailID))await Packs.remove(detailID);
-    personal.delete(detailID);temp.delete(detailID);games.delete(detailID);catalog.delete(detailID);
+    forgetTier(detailID);personal.delete(detailID);temp.delete(detailID);games.delete(detailID);catalog.delete(detailID);
     if(current===detailID)current='viaggi';
     if(!games.has(current))start(current,undefined,true);else{persist();render()}
     loading(false);library();
@@ -1233,7 +1487,7 @@ async function commit(p,id){
   const same=old?.entries.length===p.entries.length&&p.entries.every((e,i)=>e.name===old.entries[i].name&&e.image===old.entries[i].image);
   close();
   if(same&&games.has(id)){current=id;persist();render()}
-  else start(id);
+  else {forgetTier(id);start(id);}
   if(pending){
     show('temporary','Torneo in memoria',`<p>Il browser ha impedito il salvataggio. Puoi giocare adesso. Scarica il file per conservare il torneo quando chiudi questa pagina.</p>`,btn('export-tmp','Scarica file','download')+btn('close','Gioca','play','btn primary'));
   }
@@ -1379,6 +1633,14 @@ document.addEventListener('click',async e=>{
   try{
     switch(act){
       case 'vote':vote(+side);break;
+      case 'rank-save':await saveImage('rank',el);break;
+      case 'playoff':playoff();break;
+      case 'playoff-undo':undoPlacement();break;
+      case 'choose-place':placeVote(+side);break;
+      case 'tier':openTier();break;
+      case 'tier-details':openTier(detailID,()=>detail(detailID));break;
+      case 'tier-save':await saveImage('tier',el);break;
+      default:if(act.startsWith('tier-'))editTier(act,+i);break;
       case 'undo':undo();break;
       case 'close':leave();break;
       case 'back':dialogBack?.();break;
@@ -1436,6 +1698,422 @@ document.addEventListener('click',async e=>{
     }
   }catch(err){report(err.message)}
 });
+// The rounds determine the tied positions. Optional placement matches live inside the game.
+function standings(id=current){
+  const game=games.get(id);
+  if(!game||game.picks.length!==game.order.length-1)return null;
+  try{return Standings.view(game,game.playoffs)}
+  catch{delete game.playoffs;return Standings.view(game)}
+}
+const medal=n=>['','#ffda3b','#d4e3ef','#ffb182'][n]||'#f1ebde';
+function rankExport(){
+  return standings().rows.map(r=>({label:r.rank+'°',ids:r.ids,color:medal(r.rank)}));
+}
+function resultScreen(v){
+  const p=pack(),result=standings();
+  const tied=result.next,finish=result.played>0&&!tied;
+  const lines=result.rows.map(({rank,ids,roundSize})=>ids.map(id=>{
+    const e=p.entries[id];
+    const hint=rank===1?'Vincitore':rank===2?'Finalista':roundLabel(roundSize)+(ids.length>1?' · Pari merito':'');
+    return `<li class="place"><span class="rank-num" style="--medal:${medal(rank)}">${rank}°</span>${thumbnail(e,id)}
+       <span class="game-text"><strong class="list-title">${esc(e.name)}</strong><small>${hint}</small></span></li>`;
+  }).join('')).join('');
+  stage.innerHTML=`<div class="victory">
+    <div class="question">${marks}<h1>${esc(p.title)}</h1>${marks.replace('burst','burst last')}</div>
+    <div class="finish-grid"><div class="champ">
+      <div class="status">${icon('cup')} Il tuo vincitore</div>
+      ${card(v.winner,-1)}
+      <div class="winning-actions">${btn('tier','Tier list','tiers','btn primary')}${btn('again','Rigioca','reset')}</div>
+      <div class="controls">${btn('undo','Annulla finale','undo','')}<span class="divider"></span>${btn('bracket','Tabellone','tree','')}</div>
+    </div>
+    <section class="ranking" aria-labelledby="rank-head">
+      <div class="rank-top"><h2 id="rank-head">Classifica</h2>${btn('rank-save','Salva PNG','download','rank-save')}</div>
+      ${tied?`<div class="rank-info"><p>Chi esce nello stesso turno è a pari merito. Puoi decidere l’ordine con gli spareggi.</p>${btn('playoff',result.played?'Riprendi':'Spareggi','play','btn primary')}</div>`:finish?`<div class="rank-info"><p>Spareggi completati</p>${btn('playoff-undo','Annulla ultimo','undo','link')}</div>`:''}
+      <ol class="places" tabindex="0">${lines}</ol>
+    </section></div></div>`;
+  $('#ann').textContent='Ha vinto '+p.entries[v.winner].name+'. Classifica di '+v.total+' sfide.';
+}
+function playoff(){
+  const {next,rows,played}=standings();
+  if(!next){close();render();$('.ranking').scrollIntoView({block:'nearest'});return}
+  const {left,right,rank}=next,p=pack(),end=rank+rows.find(row=>row.rank===rank).ids.length-1;
+  const words=!p.entries[left].image&&!p.entries[right].image;
+  const option=(id,side)=>card(id,side,words).replace('data-act="vote"','data-act="choose-place"');
+  show('playoff','Spareggi',`<div class="assignment">
+    <div class="status">Posti dal ${rank}° al ${end}°</div>
+    <h3>Chi metti più in alto?</h3>
+    <div class="pair ${words?'words':''}">${option(left,0)}${option(right,1)}${vs}</div>
+    <p class="hint">Il vincitore del torneo resta lo stesso. Puoi tornare alla classifica e riprendere da qui.</p>
+    </div>`,btn('playoff-undo','Annulla','undo','btn',played?'':'disabled')+btn('close','Classifica','list','btn primary'));
+}
+function placeVote(side){
+  if(locked||busy||dialogType!=='playoff')return;
+  const game=games.get(current);
+  const firstRank=standings().next.rank;
+  if(!game.playoffs)game.playoffs=[];
+  game.playoffs.push(side);persist();
+  locked=true;
+  body.querySelectorAll('.card').forEach((el,i)=>el.classList.add(i===side?'pick':'pass'));
+  setTimeout(()=>{
+    locked=false;
+    if(standings().next?.rank!==firstRank)render();
+    if(dialogType==='playoff')playoff();
+  },reduce.matches?40:205);
+}
+function undoPlacement(){
+  const saved=games.get(current).playoffs;
+  if(!saved?.length)return;
+  saved.pop();persist();render();playoff();
+}
+async function saveImage(type,el){
+  if(el.disabled)return;
+  const label=el.innerHTML;
+  el.disabled=true;el.textContent='Salvo…';
+  try{
+    if(type==='tier')await exportBoard(catalog.get(tierID),tierExport(),'tier');
+    else await exportBoard(pack(),rankExport(),'rank');
+  }catch(e){report(e.message)}
+  finally{el.innerHTML=label;el.disabled=false}
+}
+
+// A user's tier list belongs to a tournament, independently of any one bracket.
+const defaultLabels=['S','A','B','C','D','F'];
+const tierColors=['#ff8b7b','#ffb46f','#ffde70','#b5e69d','#86d8e2','#beaff7','#ede7dc'];
+let tierID,tierData,tierPick=null,tierDrag=null,tierHistory=[],tierSettings=false,tierBack,tierReset=null;
+const tierKey=id=>key+':tier:'+id;
+function forgetTier(id){
+  try{localStorage.removeItem(tierKey(id))}catch{}
+}
+function tierFromGame(id,fromResults){
+  const n=catalog.get(id).entries.length,groups=Array.from({length:7},()=>[]);
+  const assigned=new Set();
+  if(fromResults){
+    const results=standings(id);
+    for(const row of results.rows){
+      const level=row.roundSize===0?0:Math.min(5,Math.log2(row.roundSize));
+      groups[level].push(...row.ids);
+      row.ids.forEach(i=>assigned.add(i));
+    }
+  }
+  for(let i=0;i<n;i++)if(!assigned.has(i))groups[6].push(i);
+  return {labels:defaultLabels.slice(),groups};
+}
+function loadTier(id){
+  try{
+    const saved=JSON.parse(localStorage.getItem(tierKey(id))),n=catalog.get(id).entries.length;
+    if(saved?.labels?.length!==6||!saved.labels.every(x=>typeof x==='string'&&x.trim()&&x.length<=16))return;
+    if(saved.groups?.length!==7||!saved.groups.every(Array.isArray))return;
+    const ids=saved.groups.flat();
+    if(ids.length===n&&new Set(ids).size===n&&ids.every(i=>Number.isInteger(i)&&i>=0&&i<n))return saved;
+  }catch{}
+}
+function tierExport(){
+  return tierData.groups.map((ids,i)=>({ids:ids.slice(),color:tierColors[i],label:tierData.labels[i]||'Da assegnare'}))
+    .filter((r,i)=>i!==6||r.ids.length);
+}
+function openTier(id=current,back=null){
+  tierID=id;tierHistory=[];tierPick=null;tierDrag=null;tierSettings=false;tierReset=null;tierBack=back;
+  tierData=loadTier(id)||tierFromGame(id,!!standings(id));
+  show('tiers','Tier list','','',tierBack);
+  drawTier();
+}
+function snapshotTier(){
+  tierHistory.push(JSON.stringify(tierData));
+  if(tierHistory.length>260)tierHistory.shift();
+}
+function saveTier(){
+  let saved=true;
+  try{localStorage.setItem(tierKey(tierID),JSON.stringify(tierData))}catch{saved=false}
+  drawTier();
+  if(!saved)report('Modifiche valide solo per ora. Salva il PNG prima di uscire.');
+}
+function drawTier(){
+  const p=catalog.get(tierID),{groups,labels}=tierData;
+  const pictures=new Map();
+  for(const image of body.querySelectorAll('.tile img'))pictures.set(image.parentElement.dataset.i,image);
+  const scroll=body.scrollTop,oldPool=$('#pool')?.scrollTop||0;
+  const item=id=>{
+    const e=p.entries[id];
+    return `<button type="button" class="tile ${e.image?'with-art':''}" draggable="true" data-act="tier-item" data-i="${id}" aria-pressed="${tierPick===id}" title="${esc(e.name)}" style="--tile:${color[id%color.length]}">
+      <span>${esc(e.name)}</span></button>`;
+  };
+  const makeRow=i=>`<div class="tier-row" data-drop="${i}" style="--tint:${tierColors[i]}">
+    <button class="tier-label ${labels[i].length>2?'text-label':''}" type="button" data-act="tier-label" data-i="${i}" aria-label="Fascia ${esc(labels[i])}">${esc(labels[i])}</button>
+    <div class="tier-items">${groups[i].map(item).join('')}</div></div>`;
+  const unassigned=groups[6];
+  const base=!!standings(tierID);
+  const rename=`<div class="tier-names">${labels.map((x,i)=>`<label style="--tint:${tierColors[i]}"><b>${defaultLabels[i]}</b><input maxlength="16" data-label="${i}" value="${esc(x)}" aria-label="Nome fascia ${i+1}"></label>`).join('')}</div>`;
+  const instruction=tierSettings?'Dai un nome a ogni fascia o scegli da dove ripartire.':tierPick!=null?'Scegli una fascia per spostare la scheda selezionata.':'Tocca una scheda e scegli la fascia, oppure trascinala.';
+  body.innerHTML=`<div class="tier-header"><h3>${esc(p.title)}</h3><span class="badge">${p.entries.length-unassigned.length} / ${p.entries.length}</span></div>
+    <p class="hint">${instruction}</p>
+    ${tierSettings?`${rename}
+    <div class="tier-settings">${btn('tier-empty','Svuota fasce','reset','link')  }
+    ${base?btn('tier-auto','Usa classifica','cup','link'):''}</div>
+    ${tierReset?`<div class="tier-warn"><p>${tierReset==='auto'?'Ridistribuire le schede in base al turno raggiunto?':'Spostare tutte le schede tra quelle da assegnare?'}</p>${btn('tier-apply','Conferma',null,'btn primary')}</div>`:''}`:
+    `<div class="pool-wrap" data-drop="6" ${!unassigned.length&&tierPick==null?'hidden':''}>
+    <div class="small-label">Da assegnare · ${unassigned.length}</div><div class="tier-items" id="pool">${unassigned.map(item).join('')}</div></div>`}
+    <div class="tier-grid">${labels.map((_,i)=>makeRow(i)).join('')}</div>`;
+  for(const tile of body.querySelectorAll('.tile.with-art')){
+    const id=tile.dataset.i;
+    let image=pictures.get(id);
+    if(!image){
+      image=new Image();image.alt='';image.draggable=false;image.decoding='async';image.loading='lazy';
+      image.src=p.entries[id].image;
+    }
+    tile.prepend(image);
+  }
+  if(tierSettings){
+    body.querySelectorAll('[data-label]').forEach(input=>input.oninput=()=>{
+      const i=+input.dataset.label;
+      const label=body.querySelectorAll('.tier-label')[i];
+      label.textContent=input.value.trim()||defaultLabels[i];
+      label.classList.toggle('text-label',label.textContent.length>2);
+    });
+  }
+  body.scrollTop=scroll;if($('#pool'))$('#pool').scrollTop=oldPool;
+  if(tierPick!==null){
+    const e=p.entries[tierPick];
+    foot.innerHTML=`<div class="choose-tier">
+      <div class="selected-tile">${e.image?thumbnail(e):''}<strong>${esc(e.name)}</strong>
+        ${!unassigned.includes(tierPick)?btn('tier-unassign','Togli','undo','link'):''}
+        ${btn('tier-cancel','','close','square','aria-label="Deseleziona"')}</div>
+      <div class="tier-targets">${labels.map((name,i)=>btn('tier-place',esc(name),null,'tier-target '+(name.length>2?'text-label':''),`data-i="${i}" style="--tint:${tierColors[i]}"`)).join('')}</div>
+    </div>`;
+  }else if(tierSettings){
+    foot.innerHTML=btn('tier-cancel','Annulla')+btn('tier-rename','Salva nomi','check','btn primary');
+  }else{
+    foot.innerHTML=btn('tier-undo','Annulla','undo','btn',tierHistory.length?'':'disabled')+btn('tier-config','Fasce','pencil')+btn('tier-save','Salva PNG','download','btn primary');
+  }
+}
+function renameTiers(){
+  const fields=[...body.querySelectorAll('[data-label]')];
+  if(fields.length===6)tierData.labels=fields.map((f,i)=>f.value.trim()||defaultLabels[i]);
+}
+function setTier(i,before=null){
+  if(tierPick==null||before===tierPick||tierSettings)return;
+  const src=tierData.groups.findIndex(g=>g.includes(tierPick));
+  if(src<0||i<0||i>6)return;
+  const target=tierData.groups[i],from=tierData.groups[src];
+  snapshotTier();
+  const pos=from.indexOf(tierPick);
+  from.splice(pos,1);
+  const insert=target.indexOf(before);
+  target.splice(insert<0?target.length:insert,0,tierPick);
+  tierPick=src===6&&i!==6&&tierDrag===null&&from.length?from[Math.min(pos,from.length-1)]:null;
+  tierDrag=null;saveTier();
+  if(tierPick!=null){
+    const pool=$('#pool'),tile=pool.querySelector('[aria-pressed=true]');
+    if(tile)pool.scrollTop+=tile.getBoundingClientRect().top-pool.getBoundingClientRect().top;
+  }
+}
+body.addEventListener('click',e=>{
+  if(dialogType!=='tiers'||tierSettings||tierPick===null||e.target.closest('button'))return;
+  const row=e.target.closest('[data-drop]');
+  if(row)setTier(+row.dataset.drop);
+});
+body.addEventListener('dragstart',e=>{
+  const tile=e.target.closest('.tile');
+  if(!tile||dialogType!=='tiers'||tierSettings){if(tile)e.preventDefault();return}
+  tierDrag=+tile.dataset.i;
+  e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(tierDrag));
+});
+body.addEventListener('dragover',e=>{
+  const row=e.target.closest('[data-drop]');
+  if(!row||tierDrag===null||dialogType!=='tiers')return;
+  e.preventDefault();e.dataTransfer.dropEffect='move';
+  body.querySelector('.target-row')?.classList.remove('target-row');row.classList.add('target-row');
+});
+body.addEventListener('dragend',()=>{
+  body.querySelector('.target-row')?.classList.remove('target-row');tierDrag=null;
+});
+body.addEventListener('drop',e=>{
+  const row=e.target.closest('[data-drop]');
+  if(!row||tierDrag===null||dialogType!=='tiers')return;
+  e.preventDefault();body.querySelector('.target-row')?.classList.remove('target-row');
+  const before=e.target.closest('[data-act=tier-item]')?.dataset.i;
+  if(Number(before)!==tierDrag){tierPick=tierDrag;setTier(+row.dataset.drop,before==null?null:+before)}
+  tierDrag=null;
+});
+function editTier(act,i){
+  if(dialogType!=='tiers')return;
+  switch(act){
+    case 'tier-item':
+      if(tierSettings)return;
+      tierPick=tierPick===i?null:i;break;
+    case 'tier-label':
+      if(tierSettings){body.querySelector('[data-label="'+i+'"]').focus();return}
+      if(tierPick!=null){setTier(i);return}
+      tierSettings=true;drawTier();body.querySelector('[data-label="'+i+'"]').select();return;
+    case 'tier-place':setTier(i);return;
+    case 'tier-unassign':setTier(6);return;
+    case 'tier-config':tierSettings=true;body.scrollTop=0;break;
+    case 'tier-cancel':tierPick=null;tierSettings=false;tierReset=null;break;
+    case 'tier-undo':
+      if(tierHistory.length){tierData=JSON.parse(tierHistory.pop());tierPick=null;saveTier()}return;
+    case 'tier-rename':
+      snapshotTier();renameTiers();tierSettings=false;tierReset=null;saveTier();return;
+    case 'tier-auto':
+    case 'tier-empty':{
+      tierReset=act==='tier-auto'?'auto':'empty';
+      const fields=[...body.querySelectorAll('[data-label]')].map(f=>f.value);
+      drawTier();body.querySelectorAll('[data-label]').forEach((f,i)=>{f.value=fields[i];f.dispatchEvent(new Event('input'))});
+      $('.tier-warn').scrollIntoView({block:'nearest'});return;
+    }
+    case 'tier-apply':
+      snapshotTier();renameTiers();
+      tierData.groups=tierFromGame(tierID,tierReset==='auto').groups;
+      tierSettings=false;tierReset=null;saveTier();return;
+  }
+  drawTier();
+  if(tierPick!==null)foot.querySelector('.tier-target')?.focus({preventScroll:true});
+}
+
+// Exports use the same local fonts and embedded pictures as the game.
+async function exportBoard(pack,rows,type){
+  const rank=type==='rank',ink='#191820',paper='#fffaef',white='#fffefa';
+  const cards=rows.flatMap(row=>row.ids.map(id=>({id,row}))),count=cards.length;
+  const cols=rank?(count<=12?1:count<=42?2:count<=90?3:4):(count<=10?4:count<=32?5:count<=80?7:10);
+  const W=rank?[0,1080,1200,1600,2000][cols]:count<=32?1200:count<=80?1400:1740;
+  const pad=40,space=14,inner=W-pad*2;
+  const side=rows.some(row=>String(row.label).length>4)?174:122;
+  const tall=cards.some(({id})=>!!pack.entries[id].image);
+  const chipH=tall?(count<=32?178:144):count<=32?104:90;
+  const slot=(inner-side-space)/cols;
+  const step=cols===1?138:cols===2?121:110;
+  const rowH=row=>row.ids.length?Math.ceil(row.ids.length/cols)*chipH+space:86;
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  if(!ctx)throw Error('Immagine non disponibile su questo dispositivo.');
+  await document.fonts.ready;
+  function font(size,weight=800){
+    ctx.font=weight+' '+size+'px '+(weight===700?'DM':'Outfit')+',Arial,sans-serif';
+  }
+  // Wrap at words where possible, splitting a single long name only if necessary.
+  function lines(text,width,size,limit,weight=800,height=Infinity){
+    const words=String(text).trim().split(/\s+/);
+    for(let s=size;s>=10;s-=2){
+      font(s,weight);
+      const parts=[''];
+      let broken=false;
+      for(let word of words){
+        const i=parts.length-1,whole=(parts[i]?parts[i]+' ':'')+word;
+        if(ctx.measureText(whole).width<=width){parts[i]=whole;continue}
+        if(parts[i])parts.push('');
+        for(const letter of word){
+          if(ctx.measureText(parts.at(-1)+letter).width>width){broken=true;parts.push('')}
+          parts[parts.length-1]+=letter;
+        }
+      }
+      if((parts.length<=limit&&(!broken||s<=size*.68)&&s*1.1*parts.length<=height)||s<=11)
+        return {parts,size:Math.min(s,height/(1.1*parts.length)),weight};
+    }
+  }
+  function text({parts,size,weight},x,y,align='center',colour=ink){
+    font(size,weight);ctx.fillStyle=colour;ctx.textAlign=align;
+    parts.forEach((s,i)=>ctx.fillText(s,x,y+(i-(parts.length-1)/2)*size*1.1));
+  }
+  const title=lines(pack.title,inner-120,64,3);
+  const top=Math.round(155+title.parts.length*title.size*1.1);
+  const H=top+(rank?Math.ceil(count/cols)*step:rows.reduce((h,r)=>h+rowH(r)+space,0))+80;
+  // A single download also works on mobile, without a multiple-download prompt.
+  const scale=Math.min(1,4096/H,Math.sqrt(12e6/(W*H)));
+  canvas.width=Math.ceil(W*scale);canvas.height=Math.ceil(H*scale);
+  ctx.scale(scale,scale);ctx.textBaseline='middle';ctx.imageSmoothingQuality='high';
+  function rect(x,y,w,h,r,fill,border=3,shadow=0){
+    if(shadow)rect(x+shadow,y+shadow,w,h,r,ink,0);
+    ctx.beginPath();ctx.roundRect(x,y,w,h,r);
+    if(fill){ctx.fillStyle=fill;ctx.fill()}
+    if(border){ctx.lineWidth=border;ctx.strokeStyle=ink;ctx.stroke()}
+  }
+  async function picture(src,x,y,w,h,r){
+    if(!src||!src.startsWith('data:image/'))return false;
+    const im=new Image();
+    try{
+      im.src=src;await im.decode();
+      if(src.startsWith('data:image/svg+xml')){ctx.drawImage(im,x,y,w,h);return true}
+      const f=Math.max(w/im.naturalWidth,h/im.naturalHeight);
+      const sw=w/f,sh=h/f;
+      ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.clip();
+      try{ctx.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,x,y,w,h)}
+      finally{ctx.restore()}
+      return true;
+    }catch{return false}
+    finally{im.removeAttribute('src')}
+  }
+  function contrast(c){
+    const [r,g,b]=(c.match(/[a-f\d]{2}/gi)||[]).map(v=>parseInt(v,16));
+    return r*.299+g*.587+b*.114<135?white:ink;
+  }
+  const pastels=['#b5dcff','#ffbfaa','#c0eeae','#e6ceff','#ffe38b','#9be6d6','#ffc6de','#c5d6ff'];
+  ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#ded8c9';
+  for(let y=10;y<H;y+=22)for(let x=10;x<W;x+=22)ctx.fillRect(x,y,2,2);
+  const logo=document.querySelector('link[rel="icon"]')?.href;
+  const hasLogo=await picture(logo,pad,31,60,58,0);
+  ctx.save();ctx.translate(pad+(hasLogo?73:0),63);ctx.transform(1,0,-.16,1,0,0);
+  text(lines('DUELLO',240,48,1,900),0,0,'left');ctx.restore();
+  const badge=rank?'CLASSIFICA':'TIER LIST',bw=rank?244:196;
+  rect(W-pad-bw,32,bw,54,13,'#ffda3b',3,4);
+  text(lines(badge,bw-22,32,1,900),W-pad-bw/2,61);
+  const ty=top-34-title.size*1.1*title.parts.length/2;
+  text(title,W/2,ty);
+  const burst=document.querySelector('.burst path')?.getAttribute('d');
+  if(burst){
+    const star=new Path2D(burst);
+    for(const dir of [1,-1]){
+      ctx.save();ctx.translate(dir===1?pad:W-pad,ty-31);ctx.scale(dir*1.35,1.35);
+      ctx.fillStyle='#ffda3b';ctx.strokeStyle=ink;ctx.lineWidth=2.5;
+      ctx.fill(star);ctx.stroke(star);ctx.restore();
+    }
+  }
+  if(rank){
+    // Fill each column from top to bottom. Repeat the placing for tied entries.
+    const n=Math.ceil(count/cols),width=(inner+space)/cols-space,h=step-space;
+    for(const [i,{id,row}] of cards.entries()){
+      const x=pad+Math.floor(i/n)*(width+space),y=top+(i%n)*step;
+      const e=pack.entries[id],c=row.color||'#ffda3b',w=cols===1?126:82;
+      rect(x,y,width,h,17,white,3,4);
+      rect(x+8,y+8,w,h-16,11,c,0);
+      text(lines(row.label,w-10,cols===1?52:37,2,800,h-24),x+8+w/2,y+h/2,'center',contrast(c));
+      let left=x+w+26;
+      if(await picture(e.image,left,y+9,h-18,h-18,11)){
+        rect(left,y+9,h-18,h-18,11,null,2);left+=h-2;
+      }
+      text(lines(e.name,x+width-left-14,cols===1?44:30,cols===1?3:4,800,h-14),left,y+h/2,'left');
+    }
+  }else{
+    let y=top;
+    for(const row of rows){
+      const h=rowH(row),c=row.color||'#eee8db';
+      rect(pad,y,inner,h,18,white,3,4);
+      rect(pad+7,y+7,side-7,h-14,12,c,0);
+      text(lines(row.label,side-18,54,2,800,h-24),pad+side/2+3,y+h/2,'center',contrast(c));
+      for(const [i,id] of row.ids.entries()){
+        const e=pack.entries[id],x=pad+side+space+(i%cols)*slot;
+        const cy=y+space+Math.floor(i/cols)*chipH,w=slot-space,ch=chipH-space;
+        const caption=lines(e.name,w-12,count<=32?26:21,3,800,ch*.53);
+        const ph=ch-Math.round(caption.size*1.1*caption.parts.length)-10;
+        rect(x,cy,w,ch,12,pastels[id%8],0);
+        if(await picture(e.image,x,cy,w,ph,12)){
+          rect(x,cy+ph-10,w,ch-ph+10,[0,0,12,12],white,0);
+          ctx.beginPath();ctx.moveTo(x,cy+ph-10);ctx.lineTo(x+w,cy+ph-10);ctx.lineWidth=2;ctx.strokeStyle=ink;ctx.stroke();
+          text(caption,x+w/2,cy+(ph+ch-10)/2);
+        }else text(lines(e.name,w-16,count<=32?32:25,Math.floor(ch/21),800,ch-12),x+w/2,cy+ch/2);
+        rect(x,cy,w,ch,12,null,2);
+      }
+      y+=h+space;
+    }
+  }
+  text(lines(count+' partecipant'+(count===1?'e':'i'),420,26,1,700),pad,H-39,'left','#615e66');
+  text(lines('guidoboccali.github.io/duello',560,26,1,700),W-pad,H-39,'right','#615e66');
+  const png=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+  canvas.width=canvas.height=1;
+  if(!png)throw Error('Impossibile creare il PNG. Prova con un altro browser.');
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(png);link.download='Duello-'+(rank?'classifica':'tier-list')+'.png';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+}
+
 init();
 })();
 
