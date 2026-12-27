@@ -585,6 +585,84 @@ details p{font-size:14px}
  .tier-target{min-height:37px}
 }
 
+/* Toss a coin. The coin has two faces and a ridged edge in 3D. */
+.coin-mark{width:24px;height:24px;flex-shrink:0}
+.game-tools .coin-trigger{border:2px solid var(--ink);border-radius:11px;background:#ffe47c;box-shadow:2px 2px var(--ink);padding:0 15px;gap:7px}
+#panel[data-mode=playoff] .coin-trigger{background:#ffe47c}
+#coin-dialog{width:min(450px,calc(100vw - 24px))}
+#coin-dialog .modal-body{padding-top:0;text-align:center}
+#coin-dialog .modal-top{padding-block:14px}
+#coin-dialog .modal-foot{flex-wrap:nowrap}
+#coin-dialog .modal-foot .btn{min-width:0;padding-inline:10px;gap:6px;min-height:47px}
+#coin-dialog .modal-foot [data-act=toss]:not(.primary){flex:.8}
+#coin-dialog .modal-foot [data-act=toss]:not(.primary) .icon{width:17px}
+#coin-dialog .modal-foot [data-act=coin-confirm]{flex:1.2}
+.flip-stage{--size:clamp(94px,18svh,148px);height:calc(var(--size)*1.44);display:flex;align-items:flex-end;justify-content:center;position:relative;perspective:740px;padding-bottom:calc(var(--size)*.07)}
+.coin-jump,.coin-rotor{width:var(--size);height:var(--size);transform-style:preserve-3d}
+.coin-rotor{position:relative}
+.coin-face{position:absolute;width:100%;height:100%;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.coin-face.obverse{transform:translateZ(4px)}
+.coin-face.reverse{transform:rotateX(180deg) translateZ(4px)}
+.coin-rotor i{position:absolute;inset:1%;border:2px solid var(--ink);border-radius:50%;background:#df901a}
+.coin-shadow{position:absolute;bottom:2%;width:calc(var(--size)*.86);height:calc(var(--size)*.105);border-radius:50%;background:#19182042}
+.coin-status{margin:8px 0 0;font:800 21px/30px var(--display);color:var(--ink);letter-spacing:-.02em}
+#coin-dialog[data-result] .coin-status{font-size:27px}
+.coin-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:16px}
+.coin-option{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 9px 14px;background:var(--white);border-radius:14px;border:2px solid var(--ink)}
+.coin-option .thumb,.coin-option .monogram{width:66px;height:54px;border:1.6px solid var(--ink);border-radius:8px}
+.coin-option .monogram{height:45px;width:48px}
+.coin-option strong{font:800 19px/1.13 var(--display);overflow-wrap:anywhere;max-width:100%}
+.coin-badge{position:relative;width:100%;font-size:13px;font-weight:700;letter-spacing:.065em;text-transform:uppercase}
+.coin-badge span{display:none;position:absolute;right:0;top:-3px;background:var(--ink);border-radius:50%;color:var(--gold);padding:3px}
+.coin-badge .icon{width:15px;height:15px}
+#coin-dialog[data-result="0"] [data-side="0"],#coin-dialog[data-result="1"] [data-side="1"]{background:#ffdf61;box-shadow:3px 4px var(--ink)}
+#coin-dialog[data-result="0"] [data-side="0"] .coin-badge span,#coin-dialog[data-result="1"] [data-side="1"] .coin-badge span{display:block}
+@media (hover:hover) and (pointer:fine){
+ .game-tools .coin-trigger:hover{transform:translateY(-2px);background:#ffd73b;box-shadow:2px 4px var(--ink);color:var(--ink);text-decoration:none}
+}
+@media(max-width:700px){
+ .game-tools{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:5px;margin-top:clamp(14px,2.7svh,23px)}
+ .game-tools .divider{display:none}
+ .game-tools button,.game-tools .coin-trigger{min-width:0;font-size:clamp(11px,3vw,13px);padding:4px 0;flex-direction:column;gap:4px;min-height:52px}
+ .game-tools .icon{width:21px;height:21px}
+ .game-tools .coin-mark{width:22px;height:22px}
+ #panel[data-mode=playoff] .modal-foot{gap:7px;padding-inline:10px;flex-wrap:nowrap}
+ #panel[data-mode=playoff] .modal-foot button{font-size:13px;padding-inline:5px;gap:4px}
+ #panel[data-mode=playoff] .modal-foot .coin-mark{width:20px;height:20px}
+ #coin-dialog .modal-foot{gap:9px;padding-inline:13px}
+ #coin-dialog .modal-foot .btn{font-size:14px;padding-inline:6px}
+ .coin-option strong{font-size:17px}
+}
+@media(max-width:410px){
+ #panel[data-mode=playoff] .modal-foot .icon{display:none}
+ #coin-dialog .modal-body{padding-inline:13px}
+ .coin-options{gap:10px}
+ .coin-option{padding-inline:7px}
+}
+@media(max-width:360px){
+ #coin-dialog .modal-foot .btn{font-size:13px}
+ .coin-badge span{right:-2px;top:-1px}
+ .coin-badge .icon{width:12px;height:12px}
+}
+@media(max-height:650px){
+ .flip-stage{--size:clamp(79px,16.5svh,106px)}
+ #coin-dialog .modal-top{padding-block:9px}
+ .coin-options{margin-top:11px}
+ .coin-option{gap:5px;padding-block:8px}
+ .coin-option .thumb,.coin-option .monogram{height:40px;width:44px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .game-tools{display:flex;gap:16px;margin-top:10px}
+ .game-tools button,.game-tools .coin-trigger{flex-direction:row;font-size:13px;min-height:37px;gap:6px}
+ .game-tools .coin-trigger{padding-inline:8px}
+ #coin-dialog{width:min(640px,95vw)}
+ #coin-dialog .modal-body:has(.coin-options){display:grid;grid-template-columns:32% 1fr;align-items:center;gap:2px 12px}
+ .coin-options{grid-column:2;grid-row:1/3;margin:8px 0 0}
+ .coin-status,#coin-dialog[data-result] .coin-status{font-size:18px;line-height:1.15;margin:2px 0}
+ #coin-dialog .modal-foot .btn{min-height:39px}
+ #coin-dialog .modal-top{padding-block:6px}
+}
+
 </style>
 </head>
 <body>
@@ -619,6 +697,7 @@ details p{font-size:14px}
 <div class="modal-body" id="body"></div>
 <div class="modal-foot" id="foot"></div>
 </dialog>
+<dialog id="coin-dialog" aria-labelledby="coin-title"></dialog>
 <div id="ann" aria-live="polite" class="sr"></div>
 <div id="toast" role="status" hidden></div>
 <noscript>Per giocare a Duello, attiva JavaScript nel browser.</noscript>
@@ -1020,8 +1099,9 @@ function btn(act,label,ic,cls='btn',attrs=''){
   return `<button type="button" class="${cls}" data-act="${act}" ${attrs}>${ic?icon(ic):''}${label}</button>`;
 }
 function controls(v){
-  return `<div class="controls">
+  return `<div class="controls game-tools">
     ${btn('undo','Annulla','undo','',v.played?'':'disabled')}<span class="divider"></span>
+    ${coinButton()}<span class="divider"></span>
     ${btn('bracket','Tabellone','tree','')}<span class="divider"></span>
     ${btn('restart','Ricomincia','reset','')}
   </div>`;
@@ -1070,6 +1150,11 @@ function undo(){
   games.set(current,Bracket.undo(games.get(current)));persist();render();stage.focus({preventScroll:true});
 }
 document.addEventListener('keydown',e=>{
+  if(coinDialog.open)return;
+  if(!locked&&!busy&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&e.key.toLowerCase()==='m'&&(!panel.open||dialogType==='playoff')){
+    if(flow().winner===null||dialogType==='playoff'){e.preventDefault();openCoin()}
+    return;
+  }
   if(locked||e.altKey||e.repeat)return;
   if(panel.open){
     if(dialogType==='playoff'){
@@ -1395,6 +1480,10 @@ async function online(){
 }
 function openLink(){
   const hash=location.hash;
+  if(hash==='#moneta'){
+    history.replaceState(null,'',location.pathname+location.search);
+    openCoin(true);return;
+  }
   if(hash==='#tier'){
     history.replaceState(null,'',location.pathname+location.search);
     openTier();return;
@@ -1630,8 +1719,13 @@ document.addEventListener('click',async e=>{
   const el=e.target.closest('button[data-act]');
   if(!el||el.disabled||locked||busy)return;
   const {act,id,i,n,side}=el.dataset;
+  if(coinDialog.open&&!coinDialog.contains(el))return;
   try{
     switch(act){
+      case 'coin':openCoin();break;
+      case 'toss':tossCoin();break;
+      case 'coin-confirm':applyCoin();break;
+      case 'coin-dismiss':dismissCoin();break;
       case 'vote':vote(+side);break;
       case 'rank-save':await saveImage('rank',el);break;
       case 'playoff':playoff();break;
@@ -1744,7 +1838,7 @@ function playoff(){
     <h3>Chi metti più in alto?</h3>
     <div class="pair ${words?'words':''}">${option(left,0)}${option(right,1)}${vs}</div>
     <p class="hint">Il vincitore del torneo resta lo stesso. Puoi tornare alla classifica e riprendere da qui.</p>
-    </div>`,btn('playoff-undo','Annulla','undo','btn',played?'':'disabled')+btn('close','Classifica','list','btn primary'));
+    </div>`,btn('playoff-undo','Annulla','undo','btn',played?'':'disabled')+coinButton(true)+btn('close','Classifica','list','btn primary'));
 }
 function placeVote(side){
   if(locked||busy||dialogType!=='playoff')return;
@@ -2113,6 +2207,127 @@ async function exportBoard(pack,rows,type){
   document.body.append(link);link.click();link.remove();
   setTimeout(()=>URL.revokeObjectURL(link.href),60000);
 }
+
+// The draw and the vote are separate. Closing a toss never advances a match.
+const coinDialog=$('#coin-dialog');
+let coinSession=null;
+const coinMark=`<svg class="coin-mark" viewBox="0 0 32 32" aria-hidden="true" fill="#ffda3b" stroke="#191820" stroke-width="2.1" stroke-linejoin="round">
+ <circle cx="17.5" cy="17.5" r="13" fill="#ea9521"/><circle cx="14.8" cy="14.8" r="12.8"/>
+ <circle cx="14.8" cy="14.8" r="9.3" stroke-width="1.2"/><path d="m15 8 1.8 4.7 5 .3-4 3.2 1.5 5-4.3-2.9-4.4 2.9 1.6-5L8 13l5-.3Z" fill="#fff5bb" stroke-width="1.6"/></svg>`;
+function coinButton(small=false){
+  return btn('coin',coinMark+'<span>Moneta</span>',null,(small?'btn ':'')+'coin-trigger','title="Lancia la moneta (M)" aria-label="Lancia la moneta" aria-keyshortcuts="M"');
+}
+const coinHeads=`<g stroke="#191820" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#f97354" d="M37 69Q18 57 29 38Q43 17 74 28Q88 33 91 45L81 49Q65 36 49 49L44 65Z"/>
+ <path d="M30 46l8 3m-2-17 6 8m6-14 3 8m12-9v7m14-3-4 8" stroke-width="2.4" fill="none"/>
+ <path fill="#f19d36" d="M44 58h30l4 14 7 11h-8l-1 10-13 2v10H40l7-21Z"/>
+ <path fill="#fff1a1" d="M38 81Q24 62 43 46Q51 38 68 42Q82 46 86 63H57L48 81Z"/>
+ <path fill="#ffcf39" d="M38 80Q34 75 34 68H88L87 61H51Q51 83 63 81L62 99L50 93Z"/>
+ <path fill="#191820" d="M62 68h16l-6 7h-7l2 8-9-3-4-12Z"/>
+ <path fill="#fff9cd" d="M42 59q4-11 16-12" stroke="#fff9cd" stroke-width="4"/>
+ <path d="M44 104h21l4 4H36Z" fill="#ef9a34"/>
+</g>`;
+function coinFace(side){
+  const symbol=side?`<svg x="26" y="26" width="79" height="76" viewBox="0 0 52 50" fill="none"><use href="#blade" color="#f36a56"/><use href="#blade" transform="translate(52 0) scale(-1 1)" color="#459bf8"/></svg>`:coinHeads;
+  return `<svg class="coin-face ${side?'reverse':'obverse'}" viewBox="0 0 130 130" aria-hidden="true">
+   <circle cx="65" cy="65" r="62" fill="#ffcd33" stroke="#191820" stroke-width="4"/>
+   <circle cx="65" cy="65" r="55" fill="none" stroke="#a86311" stroke-dasharray="2.2 4.2" stroke-width="4"/>
+   <path fill="none" d="M9 53A58 58 0 0 1 54 9M76 9q13 2 22 9" stroke="#fff5ab" stroke-width="4" stroke-linecap="round"/>
+   <circle cx="65" cy="65" r="49.5" fill="#f9aa27" stroke="#191820" stroke-width="2.5"/>
+   <circle cx="66" cy="67" r="46" fill="#ffe37a"/>
+   ${symbol}
+   <path d="m98 65 2 6 5 2-5 2-2 6-2-6-5-2 5-2ZM29 68l2 5 4 2-4 2-2 5-2-5-4-2 4-2Z" fill="#fff9cd" stroke="#191820" stroke-width="1.5" stroke-linejoin="round"/>
+  </svg>`;
+}
+function openCoin(free=false){
+  if(coinDialog.open||busy||(!free&&locked))return;
+  const placement=dialogType==='playoff';
+  const game=games.get(current);
+  const pair=free?null:placement?standings().next:flow();
+  if(!free&&(!pair||pair.left==null||panel.open!==placement))return;
+  const entries=free?[]:[pair.left,pair.right].map(i=>pack().entries[i]);
+  coinSession={game,entries,placement,free,side:null,tossing:false,angle:0};
+  const cards=entries.map((entry,i)=>`<div class="coin-option" data-side="${i}">
+    <div class="coin-badge">${i?'Croce':'Testa'} <span>${icon('check')}</span></div>
+    ${thumbnail(entry,i?pair.right:pair.left)}
+    <strong>${esc(entry.name)}</strong></div>`).join('');
+  delete coinDialog.dataset.result;
+  coinDialog.innerHTML=`<div class="modal-top">
+     <h2 id="coin-title">Testa o croce?</h2>${btn('coin-dismiss','','close','square','aria-label="Chiudi senza scegliere"')}
+    </div>
+    <div class="modal-body">
+     <div class="flip-stage" aria-hidden="true">
+       <div class="coin-shadow"></div>
+       <div class="coin-jump"><div class="coin-rotor">${coinFace(0)}
+         ${Array.from({length:7},(_,i)=>`<i style="transform:translateZ(${i-3}px)"></i>`).join('')}
+         ${coinFace(1)}</div></div>
+     </div>
+     <p class="coin-status" role="status" aria-live="polite" aria-atomic="true">${free?'Una possibilità su due.':'Chi vince la sfida?'}</p>
+     ${free?'':`<div class="coin-options">${cards}</div>`}
+    </div>
+    <div class="modal-foot">${btn('toss','Lancia la moneta',null,'btn primary','autofocus')}
+    ${free?'':btn('coin-confirm','Conferma scelta','check','btn primary','hidden')}</div>`;
+  coinDialog.showModal();
+  coinDialog.querySelector('[data-act=toss]').focus({preventScroll:true});
+}
+function tossCoin(){
+  const s=coinSession;
+  if(!s||s.tossing)return;
+  // Half of the possible bytes have each last bit. No timing or animation input.
+  const side=crypto.getRandomValues(new Uint8Array(1))[0]&1;
+  s.tossing=true;s.side=null;
+  delete coinDialog.dataset.result;
+  const launch=coinDialog.querySelector('[data-act=toss]'),confirm=coinDialog.querySelector('[data-act=coin-confirm]');
+  const status=coinDialog.querySelector('.coin-status');
+  const rot=coinDialog.querySelector('.coin-rotor');
+  launch.disabled=true;
+  if(confirm)confirm.disabled=true;
+  status.textContent='In volo…';
+  const end=side*180,start=s.angle;
+  const finish=()=>{
+    if(s!==coinSession||!coinDialog.open)return;
+    s.side=side;s.tossing=false;s.angle=end;
+    rot.style.transform='rotateX('+end+'deg)';
+    coinDialog.dataset.result=String(side);
+    const face=side?'Croce':'Testa';
+    status.textContent=face+'!';
+    if(!s.free){
+      const name=document.createElement('span');
+      name.className='sr';name.textContent=' È uscito '+s.entries[side].name;status.append(name);
+    }
+    launch.disabled=false;launch.innerHTML=icon('reset')+'Rilancia';
+    if(confirm){confirm.hidden=false;confirm.disabled=false;launch.classList.remove('primary')}
+    (confirm||launch).focus({preventScroll:true});
+  };
+  if(reduce.matches||!rot.animate){finish();return}
+  const dt=1050;
+  coinDialog.querySelector('.coin-jump').animate([
+    {transform:'translateY(0)',easing:'cubic-bezier(.33,.66,.66,1)'},
+    {transform:'translateY(-28%)',offset:.42,easing:'cubic-bezier(.33,0,.66,.33)'},
+    {transform:'translateY(0)',offset:.84,easing:'ease-out'},
+    {transform:'translateY(-4%)',offset:.92,easing:'ease-in'},
+    {transform:'translateY(0)'}],dt);
+  coinDialog.querySelector('.coin-shadow').animate([{transform:'scale(1)'},{transform:'scale(.59)',opacity:.15,offset:.42},{transform:'scale(1)',offset:.84},{transform:'scale(1)'}],dt);
+  const spin=rot.animate([{transform:'rotateX('+start+'deg)'},{transform:'rotateX('+(1440+end)+'deg)',offset:.84},{transform:'rotateX('+(1440+end+15)+'deg)',offset:.92},{transform:'rotateX('+(1440+end)+'deg)'}],dt);
+  spin.onfinish=finish;spin.oncancel=finish;
+}
+function dismissCoin(){
+  coinSession=null;
+  coinDialog.close();coinDialog.replaceChildren();
+}
+function applyCoin(){
+  const s=coinSession;
+  if(!s||s.tossing||s.free||s.side==null)return;
+  dismissCoin();
+  if(games.get(current)!==s.game)return;
+  if(s.placement)placeVote(s.side);else vote(s.side);
+}
+coinDialog.addEventListener('cancel',e=>{e.preventDefault();dismissCoin()});
+coinDialog.addEventListener('click',e=>{
+  if(e.target!==coinDialog)return;
+  const r=coinDialog.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismissCoin();
+});
 
 init();
 })();

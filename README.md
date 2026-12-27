@@ -4,6 +4,12 @@ Gioca su [GitHub Pages](https://guidoboccali.github.io/duello/) oppure apri `ind
 
 Scegli una delle due alternative toccando la scheda o usando le frecce della tastiera. Con **Annulla** puoi tornare anche alla finale. Da **Tabellone** puoi rivedere le scelte. In **Tornei** puoi riprendere le altre partite in corso e impostare il numero di partecipanti di una nuova partita.
 
+## Testa o croce
+
+Se siete in parità, premi **Moneta** sotto le due alternative o il tasto **M** sulla tastiera. La finestra mostra in anticipo gli abbinamenti di testa e croce. Premi **Lancia la moneta** e poi **Conferma scelta** per assegnare la vittoria alla scheda evidenziata. Puoi anche rilanciare o chiudere la finestra senza esprimere un voto.
+
+La moneta funziona anche in finale e negli spareggi. Ogni lancio usa un bit casuale del browser. Per una decisione fuori dal torneo, apri la [moneta libera](https://guidoboccali.github.io/duello/#moneta).
+
 ## Classifica e spareggi
 
 Dopo la finale trovi tutti i partecipanti in gara. Chi vince è primo, chi perde in finale è secondo. Chi esce nello stesso turno condivide la posizione, anche quando il tabellone prevede passaggi diretti.
