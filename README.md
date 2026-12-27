@@ -4,6 +4,20 @@ Gioca su [GitHub Pages](https://guidoboccali.github.io/duello/) oppure apri `ind
 
 Scegli una delle due alternative toccando la scheda o usando le frecce della tastiera. Con **Annulla** puoi tornare anche alla finale. Da **Tabellone** puoi rivedere le scelte. In **Tornei** puoi riprendere le altre partite in corso e impostare il numero di partecipanti di una nuova partita.
 
+## Campionato
+
+Apri [Campionato](https://guidoboccali.github.io/duello/#campionato) e scegli una raccolta da 4 a 256 partecipanti. Puoi provare subito le 20 maglie di **Quale maglia preferisci?** oppure aprire un file o una raccolta pubblica e scegliere **Usa in campionato**. Prima di iniziare, premi **Mescola** per rifare il sorteggio o tocca una squadra di Est e una di Ovest per scambiarle.
+
+Con almeno 16 partecipanti si gioca così.
+
+1. Ogni squadra incontra 8 avversarie diverse, 6 della propria conference e 2 dell’altra. Se il totale è dispari, due squadre della conference più numerosa giocano 7 partite interne e 1 incrociata. Con 20 partecipanti si disputano 80 incontri di regular season.
+2. Scegli la vincitrice per darle 3 punti oppure premi **Pareggio** (tasto **P**) per dare 1 punto a entrambe. Una sconfitta vale 0. In **Classifiche** puoi toccare una squadra per vedere il suo calendario. A parità di punti contano le vittorie, poi i punti totali delle avversarie affrontate e infine il sorteggio effettuato all’inizio della stagione.
+3. Le prime 8 di ciascuna conference accedono ai playoff a gara secca. I quarti abbinano 1ª e 8ª, 4ª e 5ª, 2ª e 7ª, 3ª e 6ª. Dopo semifinali e finali di conference, le campionesse di Est e Ovest si sfidano per il titolo. Sono 15 partite in tutto, senza pareggio. Puoi usare **Moneta** anche in finale.
+
+Con 8–15 partecipanti passano le prime 4 per parte, con 4–7 le prime 2. Il riepilogo prima del via mostra il numero di partite previsto per la tua raccolta.
+
+Il browser salva separatamente il torneo, il campionato e le rispettive tier list di ciascuna raccolta. Per tornare all’eliminazione diretta scegli **Tornei → Torna al torneo**. Per continuare una stagione scegli **Campionato → Riprendi**.
+
 ## Testa o croce
 
 Se siete in parità, premi **Moneta** sotto le due alternative o il tasto **M** sulla tastiera. La finestra mostra in anticipo gli abbinamenti di testa e croce. Premi **Lancia la moneta** e poi **Conferma scelta** per assegnare la vittoria alla scheda evidenziata. Puoi anche rilanciare o chiudere la finestra senza esprimere un voto.
